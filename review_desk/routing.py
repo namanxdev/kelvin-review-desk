@@ -8,7 +8,10 @@ from datetime import datetime
 # reference must not quietly turn a multi-ticket email into an exact match.
 SR_MARKER = re.compile(r"\bsr(?![a-z])")
 REFERENCE = re.compile(
-    r"(?<![\w/-])sr[ \t]*-?[ \t]*([0-9]{5})(?![\w/-]|\.\w|[ \t]+\d)"
+    r"(?<![\w/-])sr[ \t]*-?[ \t]*([0-9]{5})"
+    # Only sentence punctuation can intervene before the next word boundary.
+    # An attached suffix (including #9 or +9) is part of a malformed ID.
+    r"""(?=[.,:;!?\])}"'”’]*(?:\s|$))(?![ \t]+\d)"""
 )
 
 

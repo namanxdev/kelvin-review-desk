@@ -60,12 +60,11 @@ def _finish_case(thread: list[dict]) -> dict:
         key=lambda item: PRIORITY[item["priority"]],
         default=None,
     )
+    case_reason = latest["reason"]
     if blocking and blocking is not latest:
-        latest.update(
-            draft=None,
-            decision="human",
-            reason=f"Earlier message {blocking['id']} needs review. {blocking['reason']}",
-        )
+        case_reason = f"Earlier message {blocking['id']} needs review. {blocking['reason']}"
+        if latest["decision"] == "draft":
+            latest.update(draft=None, decision="human", reason=case_reason)
     for previous in thread[:-1]:
         if previous["decision"] == "draft":
             previous.update(decision="superseded", draft=None)
@@ -75,7 +74,7 @@ def _finish_case(thread: list[dict]) -> dict:
         "latest_id": latest["id"],
         "decision": latest["decision"],
         "priority": min((item["priority"] for item in thread), key=PRIORITY.get),
-        "reason": latest["reason"],
+        "reason": case_reason,
         "intent": (blocking or latest)["intent"],
     }
 

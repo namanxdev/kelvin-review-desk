@@ -58,6 +58,16 @@ class DeskBoundaries(unittest.TestCase):
                 self.assertEqual(result["decision"], "human")
                 self.assertIsNone(result["draft"])
 
+    def test_never_match_a_ticket_prefix_with_an_attached_suffix(self):
+        for suffix in ("#9", "+9", "–7", ".6", "/5", "_9", " 4", "X"):
+            with self.subTest(suffix=suffix):
+                self.message["body"] = f"Status SR-40087{suffix}?"
+                result = build_queue(self.input)["messages"][0]
+                self.assertIsNone(result["source_row"])
+                self.assertIsNone(result["draft"])
+        self.message["body"] = "Please check the status (sr 40087)."
+        self.assertIsNotNone(build_queue(self.input)["messages"][0]["draft"])
+
     def test_timezones_and_future_export(self):
         self.message["received"] = "2026-12-11T01:29:00Z"  # One minute before export
         result = build_queue(self.input)["messages"][0]

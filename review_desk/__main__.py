@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 import sys
 
-from .privacy import read_inbox
+from .privacy import mask, read_inbox
 from .queue import build_queue
 from .render import render
 
@@ -47,7 +47,7 @@ def main() -> int:
         f"{len(queue['messages'])} messages | {len(cases)} cases | "
         f"{drafts} drafts | {len(cases) - drafts} human only"
     )
-    print(f"Open {page} in a browser. JSON saved to {report}.")
+    print(mask(f"Open {page} in a browser. JSON saved to {report}."))
     return 0
 
 
