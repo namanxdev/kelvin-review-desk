@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!--CSP-->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kelvin · Review desk</title>
+  <style>/*DESK_CSS*/</style>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v1"/></symbol>
+    <symbol id="team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6.5 6.5 0 0 1 13 0v1m1-15a3.5 3.5 0 0 1 0 6.5M22 20v-1a6 6 0 0 0-4-5.5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+    <symbol id="ticket" viewBox="0 0 24 24"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM15 5v2m0 4v2m0 4v2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4c5-5 9 4 15-1v11c-6 5-10-4-15 1"/></symbol>
+    <symbol id="draft" viewBox="0 0 24 24"><path d="M11 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M17 4l3 3M9 15l1-4 8-8a2.12 2.12 0 1 1 3 3l-8 8z"/></symbol>
+    <symbol id="human" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 1 1 16 0"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></symbol>
+    <symbol id="source" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+  </svg>
+
+  <header class="masthead">
+    <svg class="mark" viewBox="0 0 34 34" aria-hidden="true">
+      <path d="M2 2h8v30H2zM13 15 24 2h10L21 17l13 15H24L13 19z"/>
+    </svg>
+    <strong>Kelvin</strong>
+    <span class="desk-name">Review desk</span>
+    <div class="local" title="This desk has no send action. Review progress is local to this browser.">
+      <svg aria-hidden="true"><use href="#lock"/></svg><span id="storage-note">Local only</span>
+    </div>
+    <div class="progress">
+      <progress id="meter" aria-label="Reviewed cases"></progress>
+      <span id="completion"></span>
+    </div>
+    <label class="picker team-picker">
+      <svg aria-hidden="true"><use href="#team"/></svg>
+      <select id="team-filter" aria-label="Filter by reviewer">
+        <option value="">All reviewers</option>
+        <option>Reviewer 1</option><option>Reviewer 2</option><option>Reviewer 3</option>
+      </select>
+      <svg aria-hidden="true"><use href="#down"/></svg>
+    </label>
+  </header>
+  <noscript>Enable JavaScript to use this local review desk.</noscript>
+
+  <div class="desk">
+    <aside aria-label="Case queue">
+      <div class="tools">
+        <div class="list-title">
+          <h1>Inbox</h1><span id="inbox-size"></span>
+          <label class="picker state-picker">
+            <select id="state-filter" aria-label="Filter by review state">
+              <option value="all">All cases</option>
+              <option value="open">Open</option>
+              <option value="reviewed">Reviewed</option>
+            </select>
+            <svg aria-hidden="true"><use href="#down"/></svg>
+          </label>
+        </div>
+        <label class="search">
+          <svg aria-hidden="true"><use href="#find"/></svg>
+          <input type="search" id="search" autocomplete="off" aria-label="Search cases" placeholder="Search messages or tickets">
+          <kbd>/</kbd>
+        </label>
+        <div id="filters" role="group" aria-label="Case filters">
+          <button data-filter="all" aria-pressed="true">All <span></span></button>
+          <button data-filter="draft" aria-pressed="false">Drafts <span></span></button>
+          <button data-filter="human" aria-pressed="false">Human <span></span></button>
+          <button data-filter="urgent" aria-pressed="false">Urgent <span></span></button>
+        </div>
+      </div>
+      <div id="queue"></div>
+      <div class="no-results" id="no-results" hidden>
+        <p>No matching cases</p>
+        <button class="secondary" id="clear">Clear filters</button>
+      </div>
+    </aside>
+
+    <main>
+      <div class="no-results" id="no-selection" hidden>Select a case from the inbox.</div>
+      <article id="detail" aria-labelledby="subject">
+        <div class="top-line">
+          <button id="back"><svg aria-hidden="true"><use href="#left"/></svg>Inbox</button>
+          <span id="case-ref"><svg aria-hidden="true"><use href="#ticket"/></svg><span></span></span>
+          <span id="intent"></span>
+          <span id="priority"><svg aria-hidden="true"><use href="#flag"/></svg><span></span></span>
+          <div class="paging">
+            <span id="position"></span>
+            <button id="previous" aria-label="Previous case"><svg aria-hidden="true"><use href="#left"/></svg></button>
+            <button id="next" aria-label="Next case"><svg aria-hidden="true"><use href="#right"/></svg></button>
+          </div>
+        </div>
+        <div class="title-line">
+          <h2 id="subject" tabindex="-1"></h2>
+          <div class="actions">
+            <label class="picker owner-picker">
+              <span class="avatar"></span>
+              <select id="owner" aria-label="Assign reviewer">
+                <option>Reviewer 1</option><option>Reviewer 2</option><option>Reviewer 3</option>
+              </select>
+              <svg aria-hidden="true"><use href="#down"/></svg>
+            </label>
+            <button class="primary" id="review" aria-pressed="false">
+              <svg aria-hidden="true"><use href="#check"/></svg><span>Mark reviewed</span>
+            </button>
+          </div>
+        </div>
+
+        <section class="conversation">
+          <div class="section-head">
+            <h3><svg aria-hidden="true"><use href="#mail"/></svg>Conversation</h3>
+            <span id="count"></span><span id="day"></span>
+          </div>
+          <ol id="thread"></ol>
+        </section>
+        <div class="review-area">
+          <section id="response">
+            <div class="section-head">
+              <h3><svg aria-hidden="true"><use href="#draft"/></svg><span></span></h3>
+              <span id="language"></span>
+              <button class="secondary" id="copy-draft"><svg aria-hidden="true"><use href="#copy"/></svg>Copy draft</button>
+            </div>
+            <p id="draft-text"></p>
+            <div id="reason"><svg aria-hidden="true"><use href="#info"/></svg><span></span></div>
+          </section>
+
+          <section class="evidence">
+            <div class="section-head">
+              <h3><svg aria-hidden="true"><use href="#source"/></svg>Ticket source</h3>
+              <span id="row-number"></span>
+            </div>
+            <dl id="fields"></dl>
+            <p id="missing" hidden>No exact ticket match in the export.</p>
+            <div class="snapshot">
+              <svg aria-hidden="true"><use href="#clock"/></svg>
+              <div><strong id="age"></strong><div id="as-of"></div></div>
+            </div>
+          </section>
+        </div>
+      </article>
+    </main>
+  </div>
+  <div role="status" id="notice"></div>
+
+  <template id="case-template">
+    <button class="case">
+      <span class="case-line"><span class="case-title"></span><time></time></span>
+      <span class="preview"></span>
+      <span class="case-line">
+        <span class="badge"><svg aria-hidden="true"><use/></svg><span></span></span>
+        <span class="reference"></span>
+        <span class="thread-size"><svg aria-hidden="true"><use href="#mail"/></svg><span></span></span>
+        <span class="avatar"></span>
+      </span>
+    </button>
+  </template>
+  <template id="message-template">
+    <li>
+      <div class="stamp"><time></time><span></span></div>
+      <div class="message"><strong></strong><p></p></div>
+    </li>
+  </template>
+  <script type="application/json" id="review-data">__REVIEW_DATA__</script>
+  <script>/*DESK_JS*/</script>
+</body>
+</html>
