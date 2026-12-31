@@ -1,0 +1,9 @@
+[project]
+name = "kelvin-review-desk"
+version = "0.1.0"
+description = "Local, draft-only review queue for Kelvin support"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.uv]
+package = false
