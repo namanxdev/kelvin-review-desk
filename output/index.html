@@ -1,0 +1,1518 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kmhEmQbCJ6pVzckkT9wCa3Dm+t6ac9dWmSzF+C0QvPo='; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kelvin · Review desk</title>
+  <style>:root {
+  color-scheme: light;
+  --ink: #182d2a;
+  --muted: #5b6e69;
+  --line: #dce2de;
+  --green: #126957;
+  --deep: #113c34;
+  --paper: #fafaf7;
+  --amber: #905215;
+  --red: #aa392f;
+  --mono: "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  font: 15px/1.5 "Aptos", "Segoe UI Variable Text", "Segoe UI", "Helvetica Neue", "Liberation Sans", sans-serif;
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body, h1, h2, h3, p, ol, dl, dd { margin: 0; }
+body { height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: var(--paper); }
+button, input, select { font: inherit; color: inherit; border: 0; background: none; margin: 0; padding: 0; }
+button, select { cursor: pointer; }
+button { display: inline-flex; justify-content: center; align-items: center; gap: 7px; }
+button:disabled { opacity: .4; cursor: default; }
+button, select, .picker { transition: background-color .15s, color .15s, box-shadow .15s; }
+:focus-visible { outline: 2px solid #2b9780; outline-offset: 2px; }
+button:active:not(:disabled) { box-shadow: inset 0 1px 4px #103c3424; }
+svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.symbols { position: absolute; width: 0; height: 0; }
+.masthead, .local, .progress, .picker, .list-title, .search, #filters, .case-line, .badge, .thread-size,
+.top-line, #case-ref, #priority, .paging, .title-line, .actions, .section-head, h3 { display: flex; align-items: center; }
+.masthead {
+  flex: none;
+  gap: 11px;
+  height: 62px;
+  padding: 0 clamp(20px, 2vw, 40px);
+  background: #103a33;
+  color: #fcfffb;
+}
+.mark { width: 27px; height: 27px; stroke: none; fill: #a5e7c5; }
+.masthead strong { font-size: 24px; font-weight: 650; letter-spacing: -1px; }
+.desk-name {
+  margin-left: 9px;
+  padding-left: 20px;
+  border-left: 1px solid #ffffff40;
+  color: #dbe9e2;
+  font-size: 16px;
+  line-height: 21px;
+}
+.local, .progress { gap: 7px; font-size: 13px; }
+.local { margin-left: auto; color: #c0ded2; }
+.local svg { width: 15px; }
+.progress { margin: 0 14px; padding-left: 24px; gap: 12px; border-left: 1px solid #ffffff36; }
+progress { width: 86px; height: 5px; border-radius: 4px; overflow: hidden; background: #41615b; border: 0; }
+progress::-webkit-progress-bar { background: #41615b; }
+progress::-webkit-progress-value { background: #a5e7c5; }
+progress::-moz-progress-bar { background: #a5e7c5; }
+.picker { position: relative; height: 36px; border: 1px solid transparent; border-radius: 8px; }
+.picker > :not(select) { pointer-events: none; position: absolute; }
+.picker > :first-child:not(select) { left: 10px; }
+.picker svg:last-child { right: 9px; width: 15px; }
+select { height: 100%; appearance: none; padding: 0 30px 0 36px; font-size: 14px; font-weight: 550; border-radius: inherit; }
+option { color: var(--ink); background: white; }
+.team-picker { background: #ffffff0c; border-color: #ffffff36; }
+.team-picker:hover { background: #ffffff1f; }
+
+/* Case queue */
+.desk { display: grid; grid-template-columns: clamp(344px, 27vw, 404px) minmax(0, 1fr); min-height: 0; flex: 1; }
+aside { display: flex; flex-direction: column; min-height: 0; background: white; border-right: 1px solid var(--line); }
+.tools { border-bottom: 1px solid var(--line); padding: 21px 22px 0; }
+.list-title { gap: 11px; }
+h1 { font-size: 25px; line-height: 1.25; letter-spacing: -.8px; font-weight: 650; }
+#inbox-size, #day, #position, .preview, time, .reference, .thread-size { color: var(--muted); }
+#inbox-size { font-size: 13px; }
+.state-picker { margin-left: auto; height: 31px; margin-right: -7px; }
+.state-picker:hover { background: #f2f5f3; }
+.state-picker select { padding-left: 8px; font-size: 13px; text-align: right; }
+.search {
+  height: 40px;
+  margin: 17px 0 6px;
+  gap: 9px;
+  padding: 0 10px 0 12px;
+  border: 1px solid #d7deda;
+  background: #fafbf9;
+  color: var(--muted);
+  border-radius: 8px;
+}
+.search:focus-within { outline: 2px solid #37a58b; outline-offset: 1px; }
+.search input { min-width: 0; flex: 1; font-size: 14px; color: var(--ink); outline: none; }
+input::placeholder { color: #64736f; }
+kbd { padding: 1px 6px; background: white; border: 1px solid var(--line); border-radius: 4px; font: 12px/16px var(--mono); }
+#filters { justify-content: space-between; }
+#filters button {
+  position: relative;
+  height: 43px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  gap: 5px;
+}
+#filters span { font-size: 12px; font-weight: 500; }
+#filters button:hover, #filters [aria-pressed="true"] { color: var(--green); }
+#filters [aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: currentColor;
+}
+#filters button[data-filter="urgent"] { color: var(--red); }
+#filters button[data-filter="urgent"]::before { content: ""; height: 6px; width: 6px; border-radius: 50%; background: #c95040; }
+#queue, main { overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #ced8d3 transparent; }
+.case {
+  position: relative;
+  display: block;
+  width: 100%;
+  text-align: left;
+  border-bottom: 1px solid #e7eae7;
+  padding: 16px 22px;
+  outline-offset: -3px;
+}
+.case:hover { background: #f6f8f6; }
+.case[aria-current="true"] { background: #e8f3ee; border-color: #cddfd5; box-shadow: inset 4px 0 var(--green); }
+.case-line { gap: 10px; }
+.case-title, .preview, .reference { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.case-title { font-size: 15px; font-weight: 650; letter-spacing: -.2px; }
+.case time { margin-left: auto; font-size: 12px; font-variant-numeric: tabular-nums; }
+.preview { display: block; margin: 3px 0 9px; font-size: 14px; }
+.badge, .thread-size { gap: 5px; font-size: 12px; }
+.badge { color: #126550; background: #d9f0e5; border-radius: 5px; padding: 2px 7px; font-weight: 600; }
+.badge svg, .thread-size svg { width: 13px; height: 13px; stroke-width: 2; }
+[data-badge="human"] .badge { color: var(--amber); background: #fff1da; }
+[data-badge="urgent"] .badge { color: var(--red); background: #fce5df; }
+[data-badge="reviewed"] .badge { color: var(--muted); background: #edf0ee; }
+[data-badge="reviewed"] .case-title { font-weight: 450; }
+.reference, #row-number { font: 12px var(--mono); }
+.avatar { display: grid; place-items: center; width: 24px; height: 24px; flex: none; font: 600 11px/1 "Segoe UI", sans-serif; border-radius: 50%; }
+.case .avatar { margin-left: auto; }
+[data-reviewer="1"] { background: #d0e4f3; color: #2b536f; }
+[data-reviewer="2"] { background: #f6ddcd; color: #82442b; }
+[data-reviewer="3"] { background: #e6e1f6; color: #595088; }
+
+/* Case and correspondence */
+main { min-width: 0; }
+article { margin: 0 auto; width: min(100%, 1160px); padding: clamp(24px, 2.45vw, 48px) clamp(26px, 3.25vw, 64px) 42px; }
+.top-line { gap: 14px; color: var(--muted); font-size: 14px; }
+#back { display: none; }
+#case-ref { font: 600 13px var(--mono); color: var(--green); gap: 7px; }
+#case-ref svg { width: 17px; }
+#intent { border-left: 1px solid #cdd6d0; padding-left: 14px; line-height: 16px; }
+#priority { gap: 4px; font-size: 13px; font-weight: 600; color: var(--amber); }
+#priority svg { width: 15px; }
+#priority[data-priority="urgent"] { color: var(--red); }
+.paging { margin-left: auto; white-space: nowrap; font-size: 13px; gap: 5px; }
+#position { margin-right: 7px; }
+.paging button { width: 30px; height: 30px; }
+.paging button, .owner-picker, .secondary {
+  color: var(--ink);
+  background: white;
+  border: 1px solid #d1dbd5;
+  border-radius: 7px;
+  box-shadow: 0 1px 2px #162d2710;
+}
+.paging button:hover:not(:disabled), .owner-picker:hover, .secondary:hover { background: #eef3ef; }
+.title-line { justify-content: space-between; margin-top: 17px; gap: 16px 24px; flex-wrap: wrap; }
+h2 { flex: 1 1 325px; font: 500 clamp(28px, 2.4vw, 38px)/1.18 Georgia, "Cambria", "Liberation Serif", serif; letter-spacing: -.85px; text-wrap: balance; overflow-wrap: anywhere; }
+h2:focus { outline: none; }
+.actions { gap: 10px; }
+.owner-picker, .primary { height: 38px; }
+.owner-picker > :first-child:not(select) { left: 7px; }
+.owner-picker select { padding-left: 38px; }
+.primary, .secondary { font-weight: 600; padding: 0 14px; white-space: nowrap; }
+.primary { background: var(--green); color: white; border-radius: 7px; font-size: 14px; }
+.primary svg { width: 16px; }
+.primary:hover { background: var(--deep); }
+.primary[aria-pressed="true"] { color: var(--green); background: #dfede5; }
+.primary[aria-pressed="true"]:hover { background: #cfdfd7; }
+.secondary { font-size: 13px; height: 33px; padding: 0 11px; gap: 6px; }
+.secondary svg { height: 15px; width: 15px; }
+.conversation { margin: 27px 0 31px; border-top: 1px solid var(--line); padding-top: 24px; }
+.section-head { gap: 9px; }
+h3 { gap: 9px; font-size: 17px; line-height: 24px; letter-spacing: -.32px; font-weight: 650; }
+h3 svg { width: 19px; height: 19px; }
+#count { border-radius: 6px; background: #e8ece8; color: #425753; font-size: 13px; font-weight: 600; padding: 0 7px; }
+#day { margin-left: auto; font-size: 13px; }
+#thread { padding: 0; margin-top: 20px; list-style: none; }
+#thread li { display: grid; grid-template-columns: 49px 1fr; gap: 20px; }
+.stamp { display: flex; flex-direction: column; align-items: flex-end; text-align: right; gap: 2px; }
+.stamp time { font-weight: 600; line-height: 24px; font-variant-numeric: tabular-nums; font-size: 14px; }
+.stamp span { color: var(--muted); font: 12px/18px var(--mono); }
+.message { position: relative; padding: 0 0 23px 24px; font-size: 16px; line-height: 1.55; }
+.message p, #draft-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.message::before, .message::after { content: ""; position: absolute; }
+.message::before { background: #d3ddd7; top: 12px; bottom: -12px; width: 1px; left: 0; }
+.message::after { top: 8px; left: -4px; width: 7px; height: 7px; background: var(--paper); border-radius: 50%; border: 1px solid #79948b; }
+li:last-child .message { padding-bottom: 0; }
+li:last-child .message::before { display: none; }
+li:last-child .message::after { background: var(--green); border-color: var(--green); box-shadow: 0 0 0 4px #dfece4; }
+li:last-child time { color: var(--green); }
+
+/* Decision and export row */
+.review-area { display: grid; grid-template-columns: minmax(0, 1fr) minmax(265px, 33%); gap: 18px; }
+.review-area section { border-radius: 13px; border: 1px solid var(--line); background: white; padding: 21px 23px; }
+#response { display: flex; flex-direction: column; background: #eef7f1; border-color: #c9dfd1; }
+#response .section-head { flex-wrap: wrap; color: var(--green); }
+#language { color: var(--muted); font-size: 13px; }
+#copy-draft { margin-left: auto; }
+#draft-text { margin: 19px 0 24px; font-size: 16px; line-height: 1.62; }
+#reason { display: flex; margin-top: auto; padding-top: 15px; gap: 8px; border-top: 1px solid #d0e1d6; color: #44645c; font-size: 14px; }
+#reason svg, .snapshot svg { margin-top: 2px; height: 16px; width: 16px; }
+#response.human { background: #fff8ed; border-color: #e9dbc2; }
+#response.human .section-head { color: var(--amber); }
+.human #reason { color: #775c3e; border-color: #eadfcf; }
+.review-area .evidence { padding: 21px 20px; }
+#row-number { margin-left: auto; color: var(--muted); padding: 4px 6px; background: #eef1ee; border-radius: 5px; }
+#fields { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 7px; margin: 16px 0; font-size: 14px; }
+dt, #missing, #as-of { color: var(--muted); }
+dd { text-align: right; font-weight: 550; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+#missing { font-size: 14px; padding-bottom: 17px; }
+.snapshot { border-top: 1px solid var(--line); padding-top: 13px; display: flex; align-items: flex-start; gap: 7px; font-size: 13px; }
+.snapshot strong { font-weight: 600; }
+#as-of { font-size: 12px; margin-top: 2px; }
+.no-results { padding: 60px 20px; text-align: center; color: var(--muted); }
+.no-results button { margin-top: 12px; }
+#notice:not(:empty) { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); border-radius: 9px; background: var(--deep); color: white; padding: 10px 20px; font-size: 14px; box-shadow: 0 4px 14px #1835272e; }
+
+@media (max-height: 800px), (max-width: 1220px) {
+  .masthead { height: 56px; }
+  article { padding: 21px 26px 30px; }
+  .title-line { margin-top: 12px; }
+  .conversation { margin: 21px 0 24px; padding-top: 18px; }
+  #thread { margin-top: 15px; }
+  .message { padding-bottom: 17px; }
+  .review-area { gap: 14px; }
+  .review-area section, .review-area .evidence { padding: 17px 18px; }
+  #fields { gap: 5px; margin: 13px 0; }
+  .case { padding-block: 13px; }
+}
+@media (max-width: 1120px) {
+  .desk { grid-template-columns: 313px minmax(0, 1fr); }
+  .tools, .case { padding-inline: 16px; }
+  h2 { flex-basis: 280px; }
+  #language { order: 1; width: 100%; }
+}
+@media (min-width: 761px) and (max-width: 995px) {
+  .review-area { grid-template-columns: 1fr; }
+  .top-line { flex-wrap: wrap; gap: 8px; }
+  #language { order: initial; width: auto; }
+  .progress { padding-left: 14px; margin: 0 4px; }
+  progress { display: none; }
+}
+@media (max-width: 760px) {
+  .desk { display: flex; }
+  main, aside { width: 100%; }
+  .view-case aside, body:not(.view-case) main, .desk-name, progress { display: none; }
+  .masthead { height: 54px; padding-inline: 16px; gap: 7px; }
+  .masthead strong { font-size: 21px; }
+  .mark { width: 23px; }
+  .progress { border: none; padding: 0; margin: 0 5px; }
+  .tools, .case { padding-inline: 20px; }
+  #filters button { height: 46px; font-size: 14px; }
+  article { padding: 14px 19px 32px; }
+  .top-line { flex-wrap: wrap; gap: 13px 11px; }
+  #back { display: flex; color: var(--green); font-weight: 600; gap: 4px; }
+  .paging { order: 1; }
+  #case-ref, #intent, #priority { order: 3; font-size: 13px; }
+  .top-line::after { content: ""; order: 2; width: 100%; height: 1px; background: var(--line); }
+  #intent { padding-left: 11px; }
+  .title-line { margin-top: 9px; }
+  .actions { width: 100%; }
+  .primary { margin-left: auto; }
+  .review-area { grid-template-columns: 1fr; }
+  #thread li { grid-template-columns: 40px 1fr; gap: 16px; }
+  .message { padding-left: 17px; }
+  .section-head { flex-wrap: wrap; gap: 7px; }
+  #day { font-size: 12px; }
+  #notice:not(:empty) { width: max-content; max-width: 90vw; text-align: center; }
+}
+@media (max-width: 540px) {
+  .local { display: none; }
+  .progress { margin-left: auto; font-size: 12px; }
+  .team-picker { height: 32px; }
+  .team-picker svg:first-child { display: none; }
+  .team-picker select { font-size: 13px; padding-left: 9px; }
+  #filters button { font-size: 13px; }
+  .search input { font-size: 16px; }
+  kbd { display: none; }
+}
+@media (max-width: 375px) {
+  .masthead, article, .tools, .case { padding-inline: 11px; }
+  .masthead { gap: 4px; }
+  .progress { font-size: 11px; }
+  .primary { padding-inline: 9px; }
+  #filters button { gap: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v1"/></symbol>
+    <symbol id="team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6.5 6.5 0 0 1 13 0v1m1-15a3.5 3.5 0 0 1 0 6.5M22 20v-1a6 6 0 0 0-4-5.5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+    <symbol id="ticket" viewBox="0 0 24 24"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM15 5v2m0 4v2m0 4v2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4c5-5 9 4 15-1v11c-6 5-10-4-15 1"/></symbol>
+    <symbol id="draft" viewBox="0 0 24 24"><path d="M11 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M17 4l3 3M9 15l1-4 8-8a2.12 2.12 0 1 1 3 3l-8 8z"/></symbol>
+    <symbol id="human" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 1 1 16 0"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></symbol>
+    <symbol id="source" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+  </svg>
+
+  <header class="masthead">
+    <svg class="mark" viewBox="0 0 34 34" aria-hidden="true">
+      <path d="M2 2h8v30H2zM13 15 24 2h10L21 17l13 15H24L13 19z"/>
+    </svg>
+    <strong>Kelvin</strong>
+    <span class="desk-name">Review desk</span>
+    <div class="local" title="This desk has no send action. Review progress is local to this browser.">
+      <svg aria-hidden="true"><use href="#lock"/></svg><span id="storage-note">Local only</span>
+    </div>
+    <div class="progress">
+      <progress id="meter" aria-label="Reviewed cases"></progress>
+      <span id="completion"></span>
+    </div>
+    <label class="picker team-picker">
+      <svg aria-hidden="true"><use href="#team"/></svg>
+      <select id="team-filter" aria-label="Filter by reviewer">
+        <option value="">All reviewers</option>
+        <option>Reviewer 1</option><option>Reviewer 2</option><option>Reviewer 3</option>
+      </select>
+      <svg aria-hidden="true"><use href="#down"/></svg>
+    </label>
+  </header>
+  <noscript>Enable JavaScript to use this local review desk.</noscript>
+
+  <div class="desk">
+    <aside aria-label="Case queue">
+      <div class="tools">
+        <div class="list-title">
+          <h1>Inbox</h1><span id="inbox-size"></span>
+          <label class="picker state-picker">
+            <select id="state-filter" aria-label="Filter by review state">
+              <option value="all">All cases</option>
+              <option value="open">Open</option>
+              <option value="reviewed">Reviewed</option>
+            </select>
+            <svg aria-hidden="true"><use href="#down"/></svg>
+          </label>
+        </div>
+        <label class="search">
+          <svg aria-hidden="true"><use href="#find"/></svg>
+          <input type="search" id="search" autocomplete="off" aria-label="Search cases" placeholder="Search messages or tickets">
+          <kbd>/</kbd>
+        </label>
+        <div id="filters" role="group" aria-label="Case filters">
+          <button data-filter="all" aria-pressed="true">All <span></span></button>
+          <button data-filter="draft" aria-pressed="false">Drafts <span></span></button>
+          <button data-filter="human" aria-pressed="false">Human <span></span></button>
+          <button data-filter="urgent" aria-pressed="false">Urgent <span></span></button>
+        </div>
+      </div>
+      <div id="queue"></div>
+      <div class="no-results" id="no-results" hidden>
+        <p>No matching cases</p>
+        <button class="secondary" id="clear">Clear filters</button>
+      </div>
+    </aside>
+
+    <main>
+      <div class="no-results" id="no-selection" hidden>Select a case from the inbox.</div>
+      <article id="detail" aria-labelledby="subject">
+        <div class="top-line">
+          <button id="back"><svg aria-hidden="true"><use href="#left"/></svg>Inbox</button>
+          <span id="case-ref"><svg aria-hidden="true"><use href="#ticket"/></svg><span></span></span>
+          <span id="intent"></span>
+          <span id="priority"><svg aria-hidden="true"><use href="#flag"/></svg><span></span></span>
+          <div class="paging">
+            <span id="position"></span>
+            <button id="previous" aria-label="Previous case"><svg aria-hidden="true"><use href="#left"/></svg></button>
+            <button id="next" aria-label="Next case"><svg aria-hidden="true"><use href="#right"/></svg></button>
+          </div>
+        </div>
+        <div class="title-line">
+          <h2 id="subject" tabindex="-1"></h2>
+          <div class="actions">
+            <label class="picker owner-picker">
+              <span class="avatar"></span>
+              <select id="owner" aria-label="Assign reviewer">
+                <option>Reviewer 1</option><option>Reviewer 2</option><option>Reviewer 3</option>
+              </select>
+              <svg aria-hidden="true"><use href="#down"/></svg>
+            </label>
+            <button class="primary" id="review" aria-pressed="false">
+              <svg aria-hidden="true"><use href="#check"/></svg><span>Mark reviewed</span>
+            </button>
+          </div>
+        </div>
+
+        <section class="conversation">
+          <div class="section-head">
+            <h3><svg aria-hidden="true"><use href="#mail"/></svg>Conversation</h3>
+            <span id="count"></span><span id="day"></span>
+          </div>
+          <ol id="thread"></ol>
+        </section>
+        <div class="review-area">
+          <section id="response">
+            <div class="section-head">
+              <h3><svg aria-hidden="true"><use href="#draft"/></svg><span></span></h3>
+              <span id="language"></span>
+              <button class="secondary" id="copy-draft"><svg aria-hidden="true"><use href="#copy"/></svg>Copy draft</button>
+            </div>
+            <p id="draft-text"></p>
+            <div id="reason"><svg aria-hidden="true"><use href="#info"/></svg><span></span></div>
+          </section>
+
+          <section class="evidence">
+            <div class="section-head">
+              <h3><svg aria-hidden="true"><use href="#source"/></svg>Ticket source</h3>
+              <span id="row-number"></span>
+            </div>
+            <dl id="fields"></dl>
+            <p id="missing" hidden>No exact ticket match in the export.</p>
+            <div class="snapshot">
+              <svg aria-hidden="true"><use href="#clock"/></svg>
+              <div><strong id="age"></strong><div id="as-of"></div></div>
+            </div>
+          </section>
+        </div>
+      </article>
+    </main>
+  </div>
+  <div role="status" id="notice"></div>
+
+  <template id="case-template">
+    <button class="case">
+      <span class="case-line"><span class="case-title"></span><time></time></span>
+      <span class="preview"></span>
+      <span class="case-line">
+        <span class="badge"><svg aria-hidden="true"><use/></svg><span></span></span>
+        <span class="reference"></span>
+        <span class="thread-size"><svg aria-hidden="true"><use href="#mail"/></svg><span></span></span>
+        <span class="avatar"></span>
+      </span>
+    </button>
+  </template>
+  <template id="message-template">
+    <li>
+      <div class="stamp"><time></time><span></span></div>
+      <div class="message"><strong></strong><p></p></div>
+    </li>
+  </template>
+  <script type="application/json" id="review-data">{
+  "exported_at": "2026-12-11T07:00:00+05:30",
+  "cases": [
+    {
+      "id": "SR-40112",
+      "message_ids": [
+        "m01",
+        "m07",
+        "m15"
+      ],
+      "latest_id": "m15",
+      "decision": "draft",
+      "priority": "high",
+      "reason": "Visit window was underway at receipt. Check with dispatch.",
+      "intent": "status",
+      "reviewer": "Reviewer 2"
+    },
+    {
+      "id": "m02",
+      "message_ids": [
+        "m02"
+      ],
+      "latest_id": "m02",
+      "decision": "human",
+      "priority": "normal",
+      "reason": "Refund request. Check the order and payment records separately.",
+      "intent": "refund",
+      "reviewer": "Reviewer 1"
+    },
+    {
+      "id": "SR-39877",
+      "message_ids": [
+        "m03"
+      ],
+      "latest_id": "m03",
+      "decision": "human",
+      "priority": "high",
+      "reason": "Possible legal escalation. Refer to a lead before responding.",
+      "intent": "legal_threat",
+      "reviewer": "Reviewer 3"
+    },
+    {
+      "id": "SR-40130",
+      "message_ids": [
+        "m04"
+      ],
+      "latest_id": "m04",
+      "decision": "draft",
+      "priority": "normal",
+      "reason": "Technician unassigned. No appointment time to share.",
+      "intent": "status",
+      "reviewer": "Reviewer 2"
+    },
+    {
+      "id": "SR-40087",
+      "message_ids": [
+        "m05"
+      ],
+      "latest_id": "m05",
+      "decision": "draft",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "intent": "status",
+      "reviewer": "Reviewer 3"
+    },
+    {
+      "id": "m06",
+      "message_ids": [
+        "m06"
+      ],
+      "latest_id": "m06",
+      "decision": "human",
+      "priority": "normal",
+      "reason": "Billing enquiry. Route to accounts for verification.",
+      "intent": "billing",
+      "reviewer": "Reviewer 1"
+    },
+    {
+      "id": "SR-40141",
+      "message_ids": [
+        "m08"
+      ],
+      "latest_id": "m08",
+      "decision": "human",
+      "priority": "high",
+      "reason": "Documents or warranty claim. Check privately before acknowledging receipt.",
+      "intent": "documents",
+      "reviewer": "Reviewer 1"
+    },
+    {
+      "id": "SR-40155",
+      "message_ids": [
+        "m09"
+      ],
+      "latest_id": "m09",
+      "decision": "draft",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "intent": "status",
+      "reviewer": "Reviewer 2"
+    },
+    {
+      "id": "SR-40102",
+      "message_ids": [
+        "m10"
+      ],
+      "latest_id": "m10",
+      "decision": "draft",
+      "priority": "normal",
+      "reason": "Awaiting a part. No appointment time to share.",
+      "intent": "status",
+      "reviewer": "Reviewer 3"
+    },
+    {
+      "id": "m11",
+      "message_ids": [
+        "m11"
+      ],
+      "latest_id": "m11",
+      "decision": "human",
+      "priority": "urgent",
+      "reason": "Possible safety hazard. Escalate immediately to the safety team.",
+      "intent": "safety",
+      "reviewer": "Reviewer 1"
+    },
+    {
+      "id": "SR-40099",
+      "message_ids": [
+        "m12",
+        "m22"
+      ],
+      "latest_id": "m22",
+      "decision": "draft",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "intent": "status",
+      "reviewer": "Reviewer 1"
+    },
+    {
+      "id": "SR-40126",
+      "message_ids": [
+        "m13"
+      ],
+      "latest_id": "m13",
+      "decision": "human",
+      "priority": "high",
+      "reason": "Cancellation request. Verify and handle it in the service system.",
+      "intent": "cancellation",
+      "reviewer": "Reviewer 2"
+    },
+    {
+      "id": "m14",
+      "message_ids": [
+        "m14"
+      ],
+      "latest_id": "m14",
+      "decision": "human",
+      "priority": "normal",
+      "reason": "Malformed ticket number. Ask for the complete SR reference.",
+      "intent": "status",
+      "reviewer": "Reviewer 2"
+    },
+    {
+      "id": "m16",
+      "message_ids": [
+        "m16"
+      ],
+      "latest_id": "m16",
+      "decision": "human",
+      "priority": "normal",
+      "reason": "Sales outreach. Review separately from service requests.",
+      "intent": "sales",
+      "reviewer": "Reviewer 3"
+    },
+    {
+      "id": "SR-40144",
+      "message_ids": [
+        "m17"
+      ],
+      "latest_id": "m17",
+      "decision": "draft",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "intent": "status",
+      "reviewer": "Reviewer 1"
+    },
+    {
+      "id": "m18",
+      "message_ids": [
+        "m18"
+      ],
+      "latest_id": "m18",
+      "decision": "human",
+      "priority": "normal",
+      "reason": "Refund request. Check the order and payment records separately.",
+      "intent": "refund",
+      "reviewer": "Reviewer 2"
+    },
+    {
+      "id": "SR-40118",
+      "message_ids": [
+        "m19"
+      ],
+      "latest_id": "m19",
+      "decision": "draft",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "intent": "status",
+      "reviewer": "Reviewer 3"
+    },
+    {
+      "id": "SR-40093",
+      "message_ids": [
+        "m20"
+      ],
+      "latest_id": "m20",
+      "decision": "human",
+      "priority": "high",
+      "reason": "Possible staff misconduct. Refer the complaint to a supervisor.",
+      "intent": "misconduct",
+      "reviewer": "Reviewer 3"
+    },
+    {
+      "id": "SR-40160",
+      "message_ids": [
+        "m21"
+      ],
+      "latest_id": "m21",
+      "decision": "human",
+      "priority": "normal",
+      "reason": "SR-40160 is missing from the export. Verify it with service operations.",
+      "intent": "status",
+      "reviewer": "Reviewer 1"
+    },
+    {
+      "id": "m23",
+      "message_ids": [
+        "m23"
+      ],
+      "latest_id": "m23",
+      "decision": "human",
+      "priority": "normal",
+      "reason": "New booking. Check installation or service options with the team.",
+      "intent": "booking",
+      "reviewer": "Reviewer 2"
+    },
+    {
+      "id": "SR-40133",
+      "message_ids": [
+        "m24"
+      ],
+      "latest_id": "m24",
+      "decision": "draft",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "intent": "status",
+      "reviewer": "Reviewer 3"
+    }
+  ],
+  "messages": [
+    {
+      "id": "m01",
+      "received": "2026-12-11T08:02:00+05:30",
+      "subject": "Where is my technician?",
+      "body": "My AC service was booked for today between 10 and 1. Nobody has called. Ticket SR-40112. Please tell me when he will come.",
+      "ticket_id": "SR-40112",
+      "source_row": {
+        "ticket": "SR-40112",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00"
+      },
+      "language": "en",
+      "intent": "status",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "draft": null,
+      "source_row_number": 5,
+      "export_age_minutes": 62,
+      "case_id": "SR-40112",
+      "decision": "superseded"
+    },
+    {
+      "id": "m02",
+      "received": "2026-12-11T08:15:00+05:30",
+      "subject": "Refund",
+      "body": "I returned the mixer grinder on 2 December, courier picked it up. Still no refund. Order KH-77821.",
+      "ticket_id": null,
+      "source_row": null,
+      "language": "en",
+      "intent": "refund",
+      "priority": "normal",
+      "reason": "Refund request. Check the order and payment records separately.",
+      "draft": null,
+      "source_row_number": null,
+      "export_age_minutes": 75,
+      "case_id": "m02",
+      "decision": "human"
+    },
+    {
+      "id": "m03",
+      "received": "2026-12-11T08:31:00+05:30",
+      "subject": "washing machine leaking AGAIN",
+      "body": "This is the third visit. Third. The technician replaced the same pipe twice and it is leaking again. If this is not fixed this week I am going to the consumer forum. SR-39877. Call me on [PHONE].",
+      "ticket_id": "SR-39877",
+      "source_row": {
+        "ticket": "SR-39877",
+        "product": "Front-load washer",
+        "status": "closed",
+        "visit_date": "2026-12-04",
+        "slot": "10:00-13:00"
+      },
+      "language": "en",
+      "intent": "legal_threat",
+      "priority": "high",
+      "reason": "Possible legal escalation. Refer to a lead before responding.",
+      "draft": null,
+      "source_row_number": 13,
+      "export_age_minutes": 91,
+      "case_id": "SR-39877",
+      "decision": "human"
+    },
+    {
+      "id": "m04",
+      "received": "2026-12-11T08:47:00+05:30",
+      "subject": "technician kab aayega",
+      "body": "Bhaiya mera fridge repair ka ticket SR-40130 hai, technician kab aayega? Kal se wait kar rahe hain.",
+      "ticket_id": "SR-40130",
+      "source_row": {
+        "ticket": "SR-40130",
+        "product": "Refrigerator",
+        "status": "unassigned",
+        "visit_date": null,
+        "slot": null
+      },
+      "language": "hi-Latn",
+      "intent": "status",
+      "priority": "normal",
+      "reason": "Technician unassigned. No appointment time to share.",
+      "draft": "Namaste! Intezaar ke liye maaf kijiye. Hamare record mein SR-40130 par abhi technician assign nahi hua hai. Visit ki date aur time bhi listed nahi hain.",
+      "source_row_number": 8,
+      "export_age_minutes": 107,
+      "case_id": "SR-40130",
+      "decision": "draft"
+    },
+    {
+      "id": "m05",
+      "received": "2026-12-11T09:05:00+05:30",
+      "subject": "Status of my service request",
+      "body": "Hi, could you share the status of SR-40087? Thanks.",
+      "ticket_id": "SR-40087",
+      "source_row": {
+        "ticket": "SR-40087",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00"
+      },
+      "language": "en",
+      "intent": "status",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "draft": "Hello! Our service record lists your visit for SR-40087 on 2026-12-12 (14:00-17:00). The record doesn't show a live arrival estimate.",
+      "source_row_number": 1,
+      "export_age_minutes": 125,
+      "case_id": "SR-40087",
+      "decision": "draft"
+    },
+    {
+      "id": "m06",
+      "received": "2026-12-11T09:20:00+05:30",
+      "subject": "Invoice 2291 – payment reminder",
+      "body": "Dear team, this is a reminder that invoice 2291 for compressor spares (Lot 14) is overdue by 21 days. Kindly arrange payment. Regards, Accounts, Sharma Cooling Components Pvt Ltd.",
+      "ticket_id": null,
+      "source_row": null,
+      "language": "en",
+      "intent": "billing",
+      "priority": "normal",
+      "reason": "Billing enquiry. Route to accounts for verification.",
+      "draft": null,
+      "source_row_number": null,
+      "export_age_minutes": 140,
+      "case_id": "m06",
+      "decision": "human"
+    },
+    {
+      "id": "m07",
+      "received": "2026-12-11T09:41:00+05:30",
+      "subject": "Re: Where is my technician?",
+      "body": "Following up on my earlier mail. Still nobody. SR-40112. It is 9:40 now.",
+      "ticket_id": "SR-40112",
+      "source_row": {
+        "ticket": "SR-40112",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00"
+      },
+      "language": "en",
+      "intent": "status",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "draft": null,
+      "source_row_number": 5,
+      "export_age_minutes": 161,
+      "case_id": "SR-40112",
+      "decision": "superseded"
+    },
+    {
+      "id": "m08",
+      "received": "2026-12-11T10:02:00+05:30",
+      "subject": "Warranty claim documents",
+      "body": "Attaching my Aadhaar for the warranty claim as your technician asked. Aadhaar no [AADHAAR]. Ticket SR-40141. Invoice also attached.",
+      "ticket_id": "SR-40141",
+      "source_row": {
+        "ticket": "SR-40141",
+        "product": "Front-load washer",
+        "status": "awaiting_documents",
+        "visit_date": null,
+        "slot": null
+      },
+      "language": "en",
+      "intent": "documents",
+      "priority": "high",
+      "reason": "Documents or warranty claim. Check privately before acknowledging receipt.",
+      "draft": null,
+      "source_row_number": 10,
+      "export_age_minutes": 182,
+      "case_id": "SR-40141",
+      "decision": "human"
+    },
+    {
+      "id": "m09",
+      "received": "2026-12-11T10:18:00+05:30",
+      "subject": "When will my service happen",
+      "body": "Ticket SR-40155. Please confirm the date.",
+      "ticket_id": "SR-40155",
+      "source_row": {
+        "ticket": "SR-40155",
+        "product": "Dishwasher",
+        "status": "scheduled",
+        "visit_date": "2026-12-15",
+        "slot": "10:00-13:00"
+      },
+      "language": "en",
+      "intent": "status",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "draft": "Hello! Our service record lists your visit for SR-40155 on 2026-12-15 (10:00-13:00). The record doesn't show a live arrival estimate.",
+      "source_row_number": 12,
+      "export_age_minutes": 198,
+      "case_id": "SR-40155",
+      "decision": "draft"
+    },
+    {
+      "id": "m10",
+      "received": "2026-12-11T10:33:00+05:30",
+      "subject": "Status",
+      "body": "SR-40102 status please",
+      "ticket_id": "SR-40102",
+      "source_row": {
+        "ticket": "SR-40102",
+        "product": "Chimney",
+        "status": "awaiting_part",
+        "visit_date": null,
+        "slot": null
+      },
+      "language": "en",
+      "intent": "status",
+      "priority": "normal",
+      "reason": "Awaiting a part. No appointment time to share.",
+      "draft": "Hello, our service record shows we're waiting for a part for SR-40102. There is no visit date or time listed yet.",
+      "source_row_number": 4,
+      "export_age_minutes": 213,
+      "case_id": "SR-40102",
+      "decision": "draft"
+    },
+    {
+      "id": "m11",
+      "received": "2026-12-11T10:59:00+05:30",
+      "subject": "Burning smell from the microwave",
+      "body": "The microwave started smelling of burning plastic while heating milk and the display went off. I have unplugged it. Is it safe to use? Do I need a technician? Model KMW-25, bought in October.",
+      "ticket_id": null,
+      "source_row": null,
+      "language": "en",
+      "intent": "safety",
+      "priority": "urgent",
+      "reason": "Possible safety hazard. Escalate immediately to the safety team.",
+      "draft": null,
+      "source_row_number": null,
+      "export_age_minutes": 239,
+      "case_id": "m11",
+      "decision": "human"
+    },
+    {
+      "id": "m12",
+      "received": "2026-12-11T11:14:00+05:30",
+      "subject": "Service request status",
+      "body": "Can you tell me when SR-40099 is scheduled? I need to take leave from work.",
+      "ticket_id": "SR-40099",
+      "source_row": {
+        "ticket": "SR-40099",
+        "product": "Refrigerator",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "10:00-13:00"
+      },
+      "language": "en",
+      "intent": "status",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "draft": null,
+      "source_row_number": 3,
+      "export_age_minutes": 254,
+      "case_id": "SR-40099",
+      "decision": "superseded"
+    },
+    {
+      "id": "m13",
+      "received": "2026-12-11T11:40:00+05:30",
+      "subject": "Cancel my service request",
+      "body": "Please cancel SR-40126, I got it fixed locally.",
+      "ticket_id": "SR-40126",
+      "source_row": {
+        "ticket": "SR-40126",
+        "product": "Top-load washer",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00"
+      },
+      "language": "en",
+      "intent": "cancellation",
+      "priority": "high",
+      "reason": "Cancellation request. Verify and handle it in the service system.",
+      "draft": null,
+      "source_row_number": 7,
+      "export_age_minutes": 280,
+      "case_id": "SR-40126",
+      "decision": "human"
+    },
+    {
+      "id": "m14",
+      "received": "2026-12-11T12:05:00+05:30",
+      "subject": "Status update needed",
+      "body": "SR-4011 status please, booked on Monday.",
+      "ticket_id": null,
+      "source_row": null,
+      "language": "en",
+      "intent": "status",
+      "priority": "normal",
+      "reason": "Malformed ticket number. Ask for the complete SR reference.",
+      "draft": null,
+      "source_row_number": null,
+      "export_age_minutes": 305,
+      "case_id": "m14",
+      "decision": "human"
+    },
+    {
+      "id": "m15",
+      "received": "2026-12-11T12:22:00+05:30",
+      "subject": "Re: Re: Where is my technician?",
+      "body": "Third mail. SR-40112. I took the day off for this. Very disappointed.",
+      "ticket_id": "SR-40112",
+      "source_row": {
+        "ticket": "SR-40112",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00"
+      },
+      "language": "en",
+      "intent": "status",
+      "priority": "high",
+      "reason": "Visit window was underway at receipt. Check with dispatch.",
+      "draft": "I'm sorry for the wait. Our service record lists your visit for SR-40112 on 2026-12-11 (10:00-13:00). The record doesn't show a live arrival estimate.",
+      "source_row_number": 5,
+      "export_age_minutes": 322,
+      "case_id": "SR-40112",
+      "decision": "draft"
+    },
+    {
+      "id": "m16",
+      "received": "2026-12-11T12:48:00+05:30",
+      "subject": "Partnership",
+      "body": "Hi, we run an AI customer support platform used by 200+ brands. Would love 15 minutes to show you how we can cut your ticket volume by 60%.",
+      "ticket_id": null,
+      "source_row": null,
+      "language": "en",
+      "intent": "sales",
+      "priority": "normal",
+      "reason": "Sales outreach. Review separately from service requests.",
+      "draft": null,
+      "source_row_number": null,
+      "export_age_minutes": 348,
+      "case_id": "m16",
+      "decision": "human"
+    },
+    {
+      "id": "m17",
+      "received": "2026-12-11T13:10:00+05:30",
+      "subject": "Technician visit",
+      "body": "My service SR-40144 - is it confirmed for tomorrow?",
+      "ticket_id": "SR-40144",
+      "source_row": {
+        "ticket": "SR-40144",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00"
+      },
+      "language": "en",
+      "intent": "status",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "draft": "Hello! Our service record lists your visit for SR-40144 on 2026-12-12 (14:00-17:00). The record doesn't show a live arrival estimate.",
+      "source_row_number": 11,
+      "export_age_minutes": 370,
+      "case_id": "SR-40144",
+      "decision": "draft"
+    },
+    {
+      "id": "m18",
+      "received": "2026-12-11T13:36:00+05:30",
+      "subject": "Refund status KH-77960",
+      "body": "Returned the air fryer last week. When will I get my money back?",
+      "ticket_id": null,
+      "source_row": null,
+      "language": "en",
+      "intent": "refund",
+      "priority": "normal",
+      "reason": "Refund request. Check the order and payment records separately.",
+      "draft": null,
+      "source_row_number": null,
+      "export_age_minutes": 396,
+      "case_id": "m18",
+      "decision": "human"
+    },
+    {
+      "id": "m19",
+      "received": "2026-12-11T14:02:00+05:30",
+      "subject": "Status",
+      "body": "Hi, SR-40118, any update?",
+      "ticket_id": "SR-40118",
+      "source_row": {
+        "ticket": "SR-40118",
+        "product": "Water purifier",
+        "status": "scheduled",
+        "visit_date": "2026-12-13",
+        "slot": "10:00-13:00"
+      },
+      "language": "en",
+      "intent": "status",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "draft": "Hello! Our service record lists your visit for SR-40118 on 2026-12-13 (10:00-13:00). The record doesn't show a live arrival estimate.",
+      "source_row_number": 6,
+      "export_age_minutes": 422,
+      "case_id": "SR-40118",
+      "decision": "draft"
+    },
+    {
+      "id": "m20",
+      "received": "2026-12-11T14:25:00+05:30",
+      "subject": "Wrong technician behaviour",
+      "body": "The technician who came yesterday for SR-40093 was rude to my mother and asked for ₹500 extra in cash 'for parts'. Is this your policy?",
+      "ticket_id": "SR-40093",
+      "source_row": {
+        "ticket": "SR-40093",
+        "product": "Front-load washer",
+        "status": "closed",
+        "visit_date": "2026-12-10",
+        "slot": "10:00-13:00"
+      },
+      "language": "en",
+      "intent": "misconduct",
+      "priority": "high",
+      "reason": "Possible staff misconduct. Refer the complaint to a supervisor.",
+      "draft": null,
+      "source_row_number": 2,
+      "export_age_minutes": 445,
+      "case_id": "SR-40093",
+      "decision": "human"
+    },
+    {
+      "id": "m21",
+      "received": "2026-12-11T15:01:00+05:30",
+      "subject": "Service date?",
+      "body": "Ticket SR-40160, when is the visit?",
+      "ticket_id": "SR-40160",
+      "source_row": null,
+      "language": "en",
+      "intent": "status",
+      "priority": "normal",
+      "reason": "SR-40160 is missing from the export. Verify it with service operations.",
+      "draft": null,
+      "source_row_number": null,
+      "export_age_minutes": 481,
+      "case_id": "SR-40160",
+      "decision": "human"
+    },
+    {
+      "id": "m22",
+      "received": "2026-12-11T15:30:00+05:30",
+      "subject": "Status please",
+      "body": "SR-40099 again. Is it tomorrow or not?",
+      "ticket_id": "SR-40099",
+      "source_row": {
+        "ticket": "SR-40099",
+        "product": "Refrigerator",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "10:00-13:00"
+      },
+      "language": "en",
+      "intent": "status",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "draft": "Hello! Our service record lists your visit for SR-40099 on 2026-12-12 (10:00-13:00). The record doesn't show a live arrival estimate.",
+      "source_row_number": 3,
+      "export_age_minutes": 510,
+      "case_id": "SR-40099",
+      "decision": "draft"
+    },
+    {
+      "id": "m23",
+      "received": "2026-12-11T16:12:00+05:30",
+      "subject": "Geyser installation",
+      "body": "I want to book installation for a new geyser I bought from Amazon. How do I do that?",
+      "ticket_id": null,
+      "source_row": null,
+      "language": "en",
+      "intent": "booking",
+      "priority": "normal",
+      "reason": "New booking. Check installation or service options with the team.",
+      "draft": null,
+      "source_row_number": null,
+      "export_age_minutes": 552,
+      "case_id": "m23",
+      "decision": "human"
+    },
+    {
+      "id": "m24",
+      "received": "2026-12-11T16:40:00+05:30",
+      "subject": "service request",
+      "body": "sr 40133 kab hoga please batao",
+      "ticket_id": "SR-40133",
+      "source_row": {
+        "ticket": "SR-40133",
+        "product": "Microwave",
+        "status": "scheduled",
+        "visit_date": "2026-12-14",
+        "slot": "14:00-17:00"
+      },
+      "language": "hi-Latn",
+      "intent": "status",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "draft": "Namaste! Hamare record ke hisaab se SR-40133 ki visit 2026-12-14 ko 14:00-17:00 ke slot mein scheduled hai. Exact arrival time record mein nahi hai.",
+      "source_row_number": 9,
+      "export_age_minutes": 580,
+      "case_id": "SR-40133",
+      "decision": "draft"
+    }
+  ],
+  "dataset_id": "5b2862ae61fd07394783"
+}
+</script>
+  <script>"use strict";
+
+const $ = selector => document.querySelector(selector);
+const data = JSON.parse($("#review-data").textContent);
+const byId = new Map(data.messages.map(m => [m.id, m]));
+const storageKey = "kelvin.review." + data.dataset_id;
+const changes = new Map();
+let filter = "all";
+let visible = [];
+let selected = data.cases[0];
+
+// Never persist a message or draft in browser storage.
+function sessionOnly() {
+  $("#storage-note").textContent = "Session only";
+  $(".local").title = "Browser storage unavailable. Changes will be lost on reload.";
+}
+
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+  for (const [id, reviewer, reviewed] of saved) {
+    if (/^Reviewer [123]$/.test(reviewer) && typeof reviewed === "boolean") {
+      changes.set(id, { reviewer, reviewed });
+    }
+  }
+} catch {
+  sessionOnly();
+}
+
+function state(c) {
+  return changes.get(c.id) || { reviewer: c.reviewer, reviewed: false };
+}
+
+function update(patch) {
+  const previousIndex = visible.indexOf(selected);
+  changes.set(selected.id, { ...state(selected), ...patch });
+  try {
+    const entries = Array.from(changes, ([id, value]) => [id, value.reviewer, value.reviewed]);
+    localStorage.setItem(storageKey, JSON.stringify(entries));
+  } catch {
+    sessionOnly();
+  }
+  refresh(previousIndex);
+}
+
+function avatar(element, reviewer) {
+  const number = reviewer.slice(-1);
+  element.dataset.reviewer = number;
+  element.textContent = "R" + number;
+  element.title = reviewer;
+}
+
+function clock(iso) {
+  return iso.slice(11, 16);
+}
+
+function date(iso) {
+  // Keep the sender's calendar day, even on machines in other time zones.
+  const [year, month, day] = iso.slice(0, 10).split("-");
+  const months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+  return Number(day) + " " + months[Number(month) - 1] + " " + year;
+}
+
+function zone(iso) {
+  return iso.endsWith("Z") ? "UTC" : "UTC" + iso.slice(-6);
+}
+
+function age(minutes) {
+  const absolute = Math.abs(minutes);
+  const hours = Math.floor(absolute / 60);
+  const text = (hours ? hours + "h " : "") + absolute % 60 + "m";
+  return minutes < 0 ? "Export " + text + " after receipt" : "Export " + text + " old at receipt";
+}
+
+function label(value) {
+  return value[0].toUpperCase() + value.slice(1).replaceAll("_", " ");
+}
+
+function caseButton(c) {
+  const row = $("#case-template").content.firstElementChild.cloneNode(true);
+  const latest = byId.get(c.latest_id);
+  const { reviewed, reviewer } = state(c);
+  const badge = reviewed ? "reviewed" : c.priority === "urgent" ? "urgent" : c.decision;
+  const names = { reviewed: "Reviewed", urgent: "Urgent", human: "Human only", draft: "Draft ready" };
+  const icons = { reviewed: "check", urgent: "flag", human: "human", draft: "draft" };
+  row.dataset.badge = badge;
+  row.setAttribute("aria-current", String(selected === c));
+  row.querySelector(".case-title").textContent = byId.get(c.message_ids[0]).subject;
+  row.querySelector("time").textContent = clock(latest.received);
+  row.querySelector(".preview").textContent = latest.body;
+  row.querySelector(".badge use").setAttribute("href", "#" + icons[badge]);
+  row.querySelector(".badge span").textContent = names[badge];
+  row.querySelector(".reference").textContent = latest.ticket_id || latest.id;
+  row.querySelector(".thread-size").hidden = c.message_ids.length < 2;
+  row.querySelector(".thread-size span").textContent = c.message_ids.length;
+  avatar(row.querySelector(".avatar"), reviewer);
+  row.addEventListener("click", () => show(c, true));
+  return row;
+}
+
+function messageItem(m, first, latest) {
+  const item = $("#message-template").content.firstElementChild.cloneNode(true);
+  const stamp = item.querySelector("time");
+  stamp.textContent = clock(m.received);
+  stamp.dateTime = m.received;
+  if (date(m.received) !== date(latest.received) || zone(m.received) !== zone(latest.received)) {
+    stamp.textContent += " " + date(m.received) + " " + zone(m.received);
+  }
+  item.querySelector(".stamp span").textContent = m.id;
+  item.title = m.subject + " · " + age(m.export_age_minutes);
+  if (m.subject.replace(/^(re:\s*)+/i, "") !== first.subject.replace(/^(re:\s*)+/i, "")) {
+    item.querySelector("strong").textContent = m.subject;
+  }
+  item.querySelector("p").textContent = m.body;
+  return item;
+}
+
+function evidence(m) {
+  const source = m.source_row;
+  $("#row-number").hidden = !source;
+  $("#row-number").textContent = source ? "Row " + m.source_row_number : "";
+  $("#missing").hidden = Boolean(source);
+  const fields = $("#fields");
+  fields.replaceChildren();
+  if (source) {
+    for (const key of ["ticket", "product", "status", "visit_date", "slot"]) {
+      const term = document.createElement("dt");
+      const value = document.createElement("dd");
+      term.textContent = label(key);
+      value.textContent = source[key] ?? "Not set";
+      fields.append(term, value);
+    }
+  }
+  $("#age").textContent = age(m.export_age_minutes);
+  const at = data.exported_at;
+  $("#as-of").textContent = "As of " + date(at) + ", " + clock(at) + " " + zone(at);
+}
+
+function show(c, open = false) {
+  const changed = c !== selected;
+  selected = c;
+  const index = visible.indexOf(c);
+  const buttons = $("#queue").children;
+  for (const button of buttons) button.setAttribute("aria-current", "false");
+  buttons[index].setAttribute("aria-current", "true");
+  if (open) document.body.classList.add("view-case");
+  if (changed || open) {
+    $("main").scrollTop = 0;
+    buttons[index].scrollIntoView({ block: "nearest" });
+  }
+
+  const first = byId.get(c.message_ids[0]);
+  const m = byId.get(c.latest_id);
+  const { reviewed, reviewer } = state(c);
+  $("#case-ref span").textContent = m.ticket_id || m.id;
+  $("#case-ref use").setAttribute("href", m.ticket_id ? "#ticket" : "#mail");
+  $("#intent").textContent = label(c.intent);
+  $("#priority").hidden = c.priority === "normal";
+  $("#priority").dataset.priority = c.priority;
+  $("#priority span").textContent = c.priority === "urgent" ? "Urgent" : "High priority";
+  $("#position").textContent = (index + 1) + " of " + visible.length;
+  $("#previous").disabled = index === 0;
+  $("#next").disabled = index === visible.length - 1;
+  $("#subject").textContent = first.subject;
+  $("#owner").value = reviewer;
+  avatar($(".owner-picker .avatar"), reviewer);
+  $("#review").setAttribute("aria-pressed", String(reviewed));
+  $("#review span").textContent = reviewed ? "Reopen case" : "Mark reviewed";
+  $("#count").textContent = c.message_ids.length;
+  $("#day").textContent = date(m.received) + " · " + zone(m.received);
+  $("#thread").replaceChildren(...c.message_ids.map(id => messageItem(byId.get(id), first, m)));
+
+  const hasDraft = c.decision === "draft" && Boolean(m.draft);
+  $("#response").classList.toggle("human", !hasDraft);
+  $("#response h3 use").setAttribute("href", hasDraft ? "#draft" : "#human");
+  $("#response h3 span").textContent = hasDraft ? "Suggested reply" : "Human review only";
+  $("#language").textContent = m.language === "hi-Latn" ? "Hinglish" : "English";
+  $("#copy-draft").hidden = !hasDraft;
+  $("#draft-text").textContent = hasDraft ? m.draft : c.reason;
+  $("#draft-text").lang = hasDraft ? m.language : "en";
+  $("#reason span").textContent = hasDraft ? c.reason : "No reply drafted. This case needs a team member.";
+  evidence(m);
+  if (open && matchMedia("(max-width: 760px)").matches) $("#subject").focus({ preventScroll: true });
+}
+
+function matches(c, mode) {
+  return mode === "all" || c.decision === mode || (mode === "urgent" && c.priority === "urgent");
+}
+
+function refresh(fallbackIndex = 0) {
+  const reviewed = data.cases.filter(c => state(c).reviewed).length;
+  $("#meter").max = data.cases.length || 1;
+  $("#meter").value = reviewed;
+  $("#completion").textContent = reviewed + " of " + data.cases.length + " reviewed";
+  const query = $("#search").value.toLowerCase().trim();
+  const reviewer = $("#team-filter").value;
+  const status = $("#state-filter").value;
+  const filtered = data.cases.filter(c => {
+    if (reviewer && reviewer !== state(c).reviewer) return false;
+    if (status !== "all" && (status === "reviewed") !== state(c).reviewed) return false;
+    if (!query) return true;
+    return c.message_ids.some(id => {
+      const m = byId.get(id);
+      return [m.id, m.ticket_id, m.subject, m.body, m.source_row?.product, label(c.intent)]
+        .join(" ").toLowerCase().includes(query);
+    });
+  });
+  for (const button of $("#filters").children) {
+    const mode = button.dataset.filter;
+    button.setAttribute("aria-pressed", String(mode === filter));
+    button.querySelector("span").textContent = filtered.filter(c => matches(c, mode)).length;
+  }
+  visible = filtered.filter(c => matches(c, filter));
+  $("#queue").replaceChildren(...visible.map(caseButton));
+  $("#detail").hidden = !visible.length;
+  $("#no-selection").hidden = $("#no-results").hidden = Boolean(visible.length);
+  if (visible.length) {
+    show(visible.includes(selected) ? selected : visible[Math.min(fallbackIndex, visible.length - 1)]);
+  } else {
+    selected = null;
+    document.body.classList.remove("view-case");
+  }
+}
+
+let timer;
+function notify(message) {
+  clearTimeout(timer);
+  $("#notice").textContent = message;
+  timer = setTimeout(() => $("#notice").textContent = "", 3200);
+}
+
+$("#search").addEventListener("input", () => refresh());
+for (const selector of ["#team-filter", "#state-filter"]) {
+  $(selector).addEventListener("change", () => refresh());
+}
+for (const button of $("#filters").children) {
+  button.addEventListener("click", () => {
+    filter = button.dataset.filter;
+    refresh();
+  });
+}
+$("#clear").addEventListener("click", () => {
+  $("#team-filter").value = $("#search").value = "";
+  $("#state-filter").value = filter = "all";
+  refresh();
+  $("#search").focus();
+});
+$("#back").addEventListener("click", () => {
+  document.body.classList.remove("view-case");
+  $('#queue [aria-current="true"]').focus();
+});
+$("#previous").addEventListener("click", () => show(visible[visible.indexOf(selected) - 1]));
+$("#next").addEventListener("click", () => show(visible[visible.indexOf(selected) + 1]));
+$("#owner").addEventListener("change", event => update({ reviewer: event.target.value }));
+$("#review").addEventListener("click", () => {
+  const reviewed = !state(selected).reviewed;
+  update({ reviewed });
+  notify(reviewed ? "Marked reviewed" : "Case reopened");
+});
+$("#copy-draft").addEventListener("click", async () => {
+  const message = byId.get(selected.latest_id);
+  if (!message.draft || selected.decision !== "draft") return;
+  try {
+    await navigator.clipboard.writeText(message.draft);
+    notify("Draft copied");
+  } catch {
+    if (selected?.latest_id !== message.id) return;
+    window.getSelection().selectAllChildren($("#draft-text"));
+    notify("Draft selected. Use your device’s Copy command.");
+  }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && !e.ctrlKey && !e.altKey && !e.metaKey && e.target !== $("#search")) {
+    e.preventDefault();
+    document.body.classList.remove("view-case");
+    $("#search").focus();
+  }
+});
+
+$("#inbox-size").textContent = data.messages.length + " messages";
+refresh();
+</script>
+</body>
+</html>

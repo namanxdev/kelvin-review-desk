@@ -1,0 +1,767 @@
+{
+  "exported_at": "2026-12-11T07:00:00+05:30",
+  "cases": [
+    {
+      "id": "SR-40112",
+      "message_ids": [
+        "m01",
+        "m07",
+        "m15"
+      ],
+      "latest_id": "m15",
+      "decision": "draft",
+      "priority": "high",
+      "reason": "Visit window was underway at receipt. Check with dispatch.",
+      "intent": "status",
+      "reviewer": "Reviewer 2"
+    },
+    {
+      "id": "m02",
+      "message_ids": [
+        "m02"
+      ],
+      "latest_id": "m02",
+      "decision": "human",
+      "priority": "normal",
+      "reason": "Refund request. Check the order and payment records separately.",
+      "intent": "refund",
+      "reviewer": "Reviewer 1"
+    },
+    {
+      "id": "SR-39877",
+      "message_ids": [
+        "m03"
+      ],
+      "latest_id": "m03",
+      "decision": "human",
+      "priority": "high",
+      "reason": "Possible legal escalation. Refer to a lead before responding.",
+      "intent": "legal_threat",
+      "reviewer": "Reviewer 3"
+    },
+    {
+      "id": "SR-40130",
+      "message_ids": [
+        "m04"
+      ],
+      "latest_id": "m04",
+      "decision": "draft",
+      "priority": "normal",
+      "reason": "Technician unassigned. No appointment time to share.",
+      "intent": "status",
+      "reviewer": "Reviewer 2"
+    },
+    {
+      "id": "SR-40087",
+      "message_ids": [
+        "m05"
+      ],
+      "latest_id": "m05",
+      "decision": "draft",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "intent": "status",
+      "reviewer": "Reviewer 3"
+    },
+    {
+      "id": "m06",
+      "message_ids": [
+        "m06"
+      ],
+      "latest_id": "m06",
+      "decision": "human",
+      "priority": "normal",
+      "reason": "Billing enquiry. Route to accounts for verification.",
+      "intent": "billing",
+      "reviewer": "Reviewer 1"
+    },
+    {
+      "id": "SR-40141",
+      "message_ids": [
+        "m08"
+      ],
+      "latest_id": "m08",
+      "decision": "human",
+      "priority": "high",
+      "reason": "Documents or warranty claim. Check privately before acknowledging receipt.",
+      "intent": "documents",
+      "reviewer": "Reviewer 1"
+    },
+    {
+      "id": "SR-40155",
+      "message_ids": [
+        "m09"
+      ],
+      "latest_id": "m09",
+      "decision": "draft",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "intent": "status",
+      "reviewer": "Reviewer 2"
+    },
+    {
+      "id": "SR-40102",
+      "message_ids": [
+        "m10"
+      ],
+      "latest_id": "m10",
+      "decision": "draft",
+      "priority": "normal",
+      "reason": "Awaiting a part. No appointment time to share.",
+      "intent": "status",
+      "reviewer": "Reviewer 3"
+    },
+    {
+      "id": "m11",
+      "message_ids": [
+        "m11"
+      ],
+      "latest_id": "m11",
+      "decision": "human",
+      "priority": "urgent",
+      "reason": "Possible safety hazard. Escalate immediately to the safety team.",
+      "intent": "safety",
+      "reviewer": "Reviewer 1"
+    },
+    {
+      "id": "SR-40099",
+      "message_ids": [
+        "m12",
+        "m22"
+      ],
+      "latest_id": "m22",
+      "decision": "draft",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "intent": "status",
+      "reviewer": "Reviewer 1"
+    },
+    {
+      "id": "SR-40126",
+      "message_ids": [
+        "m13"
+      ],
+      "latest_id": "m13",
+      "decision": "human",
+      "priority": "high",
+      "reason": "Cancellation request. Verify and handle it in the service system.",
+      "intent": "cancellation",
+      "reviewer": "Reviewer 2"
+    },
+    {
+      "id": "m14",
+      "message_ids": [
+        "m14"
+      ],
+      "latest_id": "m14",
+      "decision": "human",
+      "priority": "normal",
+      "reason": "Malformed ticket number. Ask for the complete SR reference.",
+      "intent": "status",
+      "reviewer": "Reviewer 2"
+    },
+    {
+      "id": "m16",
+      "message_ids": [
+        "m16"
+      ],
+      "latest_id": "m16",
+      "decision": "human",
+      "priority": "normal",
+      "reason": "Sales outreach. Review separately from service requests.",
+      "intent": "sales",
+      "reviewer": "Reviewer 3"
+    },
+    {
+      "id": "SR-40144",
+      "message_ids": [
+        "m17"
+      ],
+      "latest_id": "m17",
+      "decision": "draft",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "intent": "status",
+      "reviewer": "Reviewer 1"
+    },
+    {
+      "id": "m18",
+      "message_ids": [
+        "m18"
+      ],
+      "latest_id": "m18",
+      "decision": "human",
+      "priority": "normal",
+      "reason": "Refund request. Check the order and payment records separately.",
+      "intent": "refund",
+      "reviewer": "Reviewer 2"
+    },
+    {
+      "id": "SR-40118",
+      "message_ids": [
+        "m19"
+      ],
+      "latest_id": "m19",
+      "decision": "draft",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "intent": "status",
+      "reviewer": "Reviewer 3"
+    },
+    {
+      "id": "SR-40093",
+      "message_ids": [
+        "m20"
+      ],
+      "latest_id": "m20",
+      "decision": "human",
+      "priority": "high",
+      "reason": "Possible staff misconduct. Refer the complaint to a supervisor.",
+      "intent": "misconduct",
+      "reviewer": "Reviewer 3"
+    },
+    {
+      "id": "SR-40160",
+      "message_ids": [
+        "m21"
+      ],
+      "latest_id": "m21",
+      "decision": "human",
+      "priority": "normal",
+      "reason": "SR-40160 is missing from the export. Verify it with service operations.",
+      "intent": "status",
+      "reviewer": "Reviewer 1"
+    },
+    {
+      "id": "m23",
+      "message_ids": [
+        "m23"
+      ],
+      "latest_id": "m23",
+      "decision": "human",
+      "priority": "normal",
+      "reason": "New booking. Check installation or service options with the team.",
+      "intent": "booking",
+      "reviewer": "Reviewer 2"
+    },
+    {
+      "id": "SR-40133",
+      "message_ids": [
+        "m24"
+      ],
+      "latest_id": "m24",
+      "decision": "draft",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "intent": "status",
+      "reviewer": "Reviewer 3"
+    }
+  ],
+  "messages": [
+    {
+      "id": "m01",
+      "received": "2026-12-11T08:02:00+05:30",
+      "subject": "Where is my technician?",
+      "body": "My AC service was booked for today between 10 and 1. Nobody has called. Ticket SR-40112. Please tell me when he will come.",
+      "ticket_id": "SR-40112",
+      "source_row": {
+        "ticket": "SR-40112",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00"
+      },
+      "language": "en",
+      "intent": "status",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "draft": null,
+      "source_row_number": 5,
+      "export_age_minutes": 62,
+      "case_id": "SR-40112",
+      "decision": "superseded"
+    },
+    {
+      "id": "m02",
+      "received": "2026-12-11T08:15:00+05:30",
+      "subject": "Refund",
+      "body": "I returned the mixer grinder on 2 December, courier picked it up. Still no refund. Order KH-77821.",
+      "ticket_id": null,
+      "source_row": null,
+      "language": "en",
+      "intent": "refund",
+      "priority": "normal",
+      "reason": "Refund request. Check the order and payment records separately.",
+      "draft": null,
+      "source_row_number": null,
+      "export_age_minutes": 75,
+      "case_id": "m02",
+      "decision": "human"
+    },
+    {
+      "id": "m03",
+      "received": "2026-12-11T08:31:00+05:30",
+      "subject": "washing machine leaking AGAIN",
+      "body": "This is the third visit. Third. The technician replaced the same pipe twice and it is leaking again. If this is not fixed this week I am going to the consumer forum. SR-39877. Call me on [PHONE].",
+      "ticket_id": "SR-39877",
+      "source_row": {
+        "ticket": "SR-39877",
+        "product": "Front-load washer",
+        "status": "closed",
+        "visit_date": "2026-12-04",
+        "slot": "10:00-13:00"
+      },
+      "language": "en",
+      "intent": "legal_threat",
+      "priority": "high",
+      "reason": "Possible legal escalation. Refer to a lead before responding.",
+      "draft": null,
+      "source_row_number": 13,
+      "export_age_minutes": 91,
+      "case_id": "SR-39877",
+      "decision": "human"
+    },
+    {
+      "id": "m04",
+      "received": "2026-12-11T08:47:00+05:30",
+      "subject": "technician kab aayega",
+      "body": "Bhaiya mera fridge repair ka ticket SR-40130 hai, technician kab aayega? Kal se wait kar rahe hain.",
+      "ticket_id": "SR-40130",
+      "source_row": {
+        "ticket": "SR-40130",
+        "product": "Refrigerator",
+        "status": "unassigned",
+        "visit_date": null,
+        "slot": null
+      },
+      "language": "hi-Latn",
+      "intent": "status",
+      "priority": "normal",
+      "reason": "Technician unassigned. No appointment time to share.",
+      "draft": "Namaste! Intezaar ke liye maaf kijiye. Hamare record mein SR-40130 par abhi technician assign nahi hua hai. Visit ki date aur time bhi listed nahi hain.",
+      "source_row_number": 8,
+      "export_age_minutes": 107,
+      "case_id": "SR-40130",
+      "decision": "draft"
+    },
+    {
+      "id": "m05",
+      "received": "2026-12-11T09:05:00+05:30",
+      "subject": "Status of my service request",
+      "body": "Hi, could you share the status of SR-40087? Thanks.",
+      "ticket_id": "SR-40087",
+      "source_row": {
+        "ticket": "SR-40087",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00"
+      },
+      "language": "en",
+      "intent": "status",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "draft": "Hello! Our service record lists your visit for SR-40087 on 2026-12-12 (14:00-17:00). The record doesn't show a live arrival estimate.",
+      "source_row_number": 1,
+      "export_age_minutes": 125,
+      "case_id": "SR-40087",
+      "decision": "draft"
+    },
+    {
+      "id": "m06",
+      "received": "2026-12-11T09:20:00+05:30",
+      "subject": "Invoice 2291 – payment reminder",
+      "body": "Dear team, this is a reminder that invoice 2291 for compressor spares (Lot 14) is overdue by 21 days. Kindly arrange payment. Regards, Accounts, Sharma Cooling Components Pvt Ltd.",
+      "ticket_id": null,
+      "source_row": null,
+      "language": "en",
+      "intent": "billing",
+      "priority": "normal",
+      "reason": "Billing enquiry. Route to accounts for verification.",
+      "draft": null,
+      "source_row_number": null,
+      "export_age_minutes": 140,
+      "case_id": "m06",
+      "decision": "human"
+    },
+    {
+      "id": "m07",
+      "received": "2026-12-11T09:41:00+05:30",
+      "subject": "Re: Where is my technician?",
+      "body": "Following up on my earlier mail. Still nobody. SR-40112. It is 9:40 now.",
+      "ticket_id": "SR-40112",
+      "source_row": {
+        "ticket": "SR-40112",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00"
+      },
+      "language": "en",
+      "intent": "status",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "draft": null,
+      "source_row_number": 5,
+      "export_age_minutes": 161,
+      "case_id": "SR-40112",
+      "decision": "superseded"
+    },
+    {
+      "id": "m08",
+      "received": "2026-12-11T10:02:00+05:30",
+      "subject": "Warranty claim documents",
+      "body": "Attaching my Aadhaar for the warranty claim as your technician asked. Aadhaar no [AADHAAR]. Ticket SR-40141. Invoice also attached.",
+      "ticket_id": "SR-40141",
+      "source_row": {
+        "ticket": "SR-40141",
+        "product": "Front-load washer",
+        "status": "awaiting_documents",
+        "visit_date": null,
+        "slot": null
+      },
+      "language": "en",
+      "intent": "documents",
+      "priority": "high",
+      "reason": "Documents or warranty claim. Check privately before acknowledging receipt.",
+      "draft": null,
+      "source_row_number": 10,
+      "export_age_minutes": 182,
+      "case_id": "SR-40141",
+      "decision": "human"
+    },
+    {
+      "id": "m09",
+      "received": "2026-12-11T10:18:00+05:30",
+      "subject": "When will my service happen",
+      "body": "Ticket SR-40155. Please confirm the date.",
+      "ticket_id": "SR-40155",
+      "source_row": {
+        "ticket": "SR-40155",
+        "product": "Dishwasher",
+        "status": "scheduled",
+        "visit_date": "2026-12-15",
+        "slot": "10:00-13:00"
+      },
+      "language": "en",
+      "intent": "status",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "draft": "Hello! Our service record lists your visit for SR-40155 on 2026-12-15 (10:00-13:00). The record doesn't show a live arrival estimate.",
+      "source_row_number": 12,
+      "export_age_minutes": 198,
+      "case_id": "SR-40155",
+      "decision": "draft"
+    },
+    {
+      "id": "m10",
+      "received": "2026-12-11T10:33:00+05:30",
+      "subject": "Status",
+      "body": "SR-40102 status please",
+      "ticket_id": "SR-40102",
+      "source_row": {
+        "ticket": "SR-40102",
+        "product": "Chimney",
+        "status": "awaiting_part",
+        "visit_date": null,
+        "slot": null
+      },
+      "language": "en",
+      "intent": "status",
+      "priority": "normal",
+      "reason": "Awaiting a part. No appointment time to share.",
+      "draft": "Hello, our service record shows we're waiting for a part for SR-40102. There is no visit date or time listed yet.",
+      "source_row_number": 4,
+      "export_age_minutes": 213,
+      "case_id": "SR-40102",
+      "decision": "draft"
+    },
+    {
+      "id": "m11",
+      "received": "2026-12-11T10:59:00+05:30",
+      "subject": "Burning smell from the microwave",
+      "body": "The microwave started smelling of burning plastic while heating milk and the display went off. I have unplugged it. Is it safe to use? Do I need a technician? Model KMW-25, bought in October.",
+      "ticket_id": null,
+      "source_row": null,
+      "language": "en",
+      "intent": "safety",
+      "priority": "urgent",
+      "reason": "Possible safety hazard. Escalate immediately to the safety team.",
+      "draft": null,
+      "source_row_number": null,
+      "export_age_minutes": 239,
+      "case_id": "m11",
+      "decision": "human"
+    },
+    {
+      "id": "m12",
+      "received": "2026-12-11T11:14:00+05:30",
+      "subject": "Service request status",
+      "body": "Can you tell me when SR-40099 is scheduled? I need to take leave from work.",
+      "ticket_id": "SR-40099",
+      "source_row": {
+        "ticket": "SR-40099",
+        "product": "Refrigerator",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "10:00-13:00"
+      },
+      "language": "en",
+      "intent": "status",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "draft": null,
+      "source_row_number": 3,
+      "export_age_minutes": 254,
+      "case_id": "SR-40099",
+      "decision": "superseded"
+    },
+    {
+      "id": "m13",
+      "received": "2026-12-11T11:40:00+05:30",
+      "subject": "Cancel my service request",
+      "body": "Please cancel SR-40126, I got it fixed locally.",
+      "ticket_id": "SR-40126",
+      "source_row": {
+        "ticket": "SR-40126",
+        "product": "Top-load washer",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00"
+      },
+      "language": "en",
+      "intent": "cancellation",
+      "priority": "high",
+      "reason": "Cancellation request. Verify and handle it in the service system.",
+      "draft": null,
+      "source_row_number": 7,
+      "export_age_minutes": 280,
+      "case_id": "SR-40126",
+      "decision": "human"
+    },
+    {
+      "id": "m14",
+      "received": "2026-12-11T12:05:00+05:30",
+      "subject": "Status update needed",
+      "body": "SR-4011 status please, booked on Monday.",
+      "ticket_id": null,
+      "source_row": null,
+      "language": "en",
+      "intent": "status",
+      "priority": "normal",
+      "reason": "Malformed ticket number. Ask for the complete SR reference.",
+      "draft": null,
+      "source_row_number": null,
+      "export_age_minutes": 305,
+      "case_id": "m14",
+      "decision": "human"
+    },
+    {
+      "id": "m15",
+      "received": "2026-12-11T12:22:00+05:30",
+      "subject": "Re: Re: Where is my technician?",
+      "body": "Third mail. SR-40112. I took the day off for this. Very disappointed.",
+      "ticket_id": "SR-40112",
+      "source_row": {
+        "ticket": "SR-40112",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00"
+      },
+      "language": "en",
+      "intent": "status",
+      "priority": "high",
+      "reason": "Visit window was underway at receipt. Check with dispatch.",
+      "draft": "I'm sorry for the wait. Our service record lists your visit for SR-40112 on 2026-12-11 (10:00-13:00). The record doesn't show a live arrival estimate.",
+      "source_row_number": 5,
+      "export_age_minutes": 322,
+      "case_id": "SR-40112",
+      "decision": "draft"
+    },
+    {
+      "id": "m16",
+      "received": "2026-12-11T12:48:00+05:30",
+      "subject": "Partnership",
+      "body": "Hi, we run an AI customer support platform used by 200+ brands. Would love 15 minutes to show you how we can cut your ticket volume by 60%.",
+      "ticket_id": null,
+      "source_row": null,
+      "language": "en",
+      "intent": "sales",
+      "priority": "normal",
+      "reason": "Sales outreach. Review separately from service requests.",
+      "draft": null,
+      "source_row_number": null,
+      "export_age_minutes": 348,
+      "case_id": "m16",
+      "decision": "human"
+    },
+    {
+      "id": "m17",
+      "received": "2026-12-11T13:10:00+05:30",
+      "subject": "Technician visit",
+      "body": "My service SR-40144 - is it confirmed for tomorrow?",
+      "ticket_id": "SR-40144",
+      "source_row": {
+        "ticket": "SR-40144",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00"
+      },
+      "language": "en",
+      "intent": "status",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "draft": "Hello! Our service record lists your visit for SR-40144 on 2026-12-12 (14:00-17:00). The record doesn't show a live arrival estimate.",
+      "source_row_number": 11,
+      "export_age_minutes": 370,
+      "case_id": "SR-40144",
+      "decision": "draft"
+    },
+    {
+      "id": "m18",
+      "received": "2026-12-11T13:36:00+05:30",
+      "subject": "Refund status KH-77960",
+      "body": "Returned the air fryer last week. When will I get my money back?",
+      "ticket_id": null,
+      "source_row": null,
+      "language": "en",
+      "intent": "refund",
+      "priority": "normal",
+      "reason": "Refund request. Check the order and payment records separately.",
+      "draft": null,
+      "source_row_number": null,
+      "export_age_minutes": 396,
+      "case_id": "m18",
+      "decision": "human"
+    },
+    {
+      "id": "m19",
+      "received": "2026-12-11T14:02:00+05:30",
+      "subject": "Status",
+      "body": "Hi, SR-40118, any update?",
+      "ticket_id": "SR-40118",
+      "source_row": {
+        "ticket": "SR-40118",
+        "product": "Water purifier",
+        "status": "scheduled",
+        "visit_date": "2026-12-13",
+        "slot": "10:00-13:00"
+      },
+      "language": "en",
+      "intent": "status",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "draft": "Hello! Our service record lists your visit for SR-40118 on 2026-12-13 (10:00-13:00). The record doesn't show a live arrival estimate.",
+      "source_row_number": 6,
+      "export_age_minutes": 422,
+      "case_id": "SR-40118",
+      "decision": "draft"
+    },
+    {
+      "id": "m20",
+      "received": "2026-12-11T14:25:00+05:30",
+      "subject": "Wrong technician behaviour",
+      "body": "The technician who came yesterday for SR-40093 was rude to my mother and asked for ₹500 extra in cash 'for parts'. Is this your policy?",
+      "ticket_id": "SR-40093",
+      "source_row": {
+        "ticket": "SR-40093",
+        "product": "Front-load washer",
+        "status": "closed",
+        "visit_date": "2026-12-10",
+        "slot": "10:00-13:00"
+      },
+      "language": "en",
+      "intent": "misconduct",
+      "priority": "high",
+      "reason": "Possible staff misconduct. Refer the complaint to a supervisor.",
+      "draft": null,
+      "source_row_number": 2,
+      "export_age_minutes": 445,
+      "case_id": "SR-40093",
+      "decision": "human"
+    },
+    {
+      "id": "m21",
+      "received": "2026-12-11T15:01:00+05:30",
+      "subject": "Service date?",
+      "body": "Ticket SR-40160, when is the visit?",
+      "ticket_id": "SR-40160",
+      "source_row": null,
+      "language": "en",
+      "intent": "status",
+      "priority": "normal",
+      "reason": "SR-40160 is missing from the export. Verify it with service operations.",
+      "draft": null,
+      "source_row_number": null,
+      "export_age_minutes": 481,
+      "case_id": "SR-40160",
+      "decision": "human"
+    },
+    {
+      "id": "m22",
+      "received": "2026-12-11T15:30:00+05:30",
+      "subject": "Status please",
+      "body": "SR-40099 again. Is it tomorrow or not?",
+      "ticket_id": "SR-40099",
+      "source_row": {
+        "ticket": "SR-40099",
+        "product": "Refrigerator",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "10:00-13:00"
+      },
+      "language": "en",
+      "intent": "status",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "draft": "Hello! Our service record lists your visit for SR-40099 on 2026-12-12 (10:00-13:00). The record doesn't show a live arrival estimate.",
+      "source_row_number": 3,
+      "export_age_minutes": 510,
+      "case_id": "SR-40099",
+      "decision": "draft"
+    },
+    {
+      "id": "m23",
+      "received": "2026-12-11T16:12:00+05:30",
+      "subject": "Geyser installation",
+      "body": "I want to book installation for a new geyser I bought from Amazon. How do I do that?",
+      "ticket_id": null,
+      "source_row": null,
+      "language": "en",
+      "intent": "booking",
+      "priority": "normal",
+      "reason": "New booking. Check installation or service options with the team.",
+      "draft": null,
+      "source_row_number": null,
+      "export_age_minutes": 552,
+      "case_id": "m23",
+      "decision": "human"
+    },
+    {
+      "id": "m24",
+      "received": "2026-12-11T16:40:00+05:30",
+      "subject": "service request",
+      "body": "sr 40133 kab hoga please batao",
+      "ticket_id": "SR-40133",
+      "source_row": {
+        "ticket": "SR-40133",
+        "product": "Microwave",
+        "status": "scheduled",
+        "visit_date": "2026-12-14",
+        "slot": "14:00-17:00"
+      },
+      "language": "hi-Latn",
+      "intent": "status",
+      "priority": "normal",
+      "reason": "Visit window was upcoming at receipt. Check the recorded slot.",
+      "draft": "Namaste! Hamare record ke hisaab se SR-40133 ki visit 2026-12-14 ko 14:00-17:00 ke slot mein scheduled hai. Exact arrival time record mein nahi hai.",
+      "source_row_number": 9,
+      "export_age_minutes": 580,
+      "case_id": "SR-40133",
+      "decision": "draft"
+    }
+  ],
+  "dataset_id": "5b2862ae61fd07394783"
+}
