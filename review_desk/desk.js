@@ -83,6 +83,7 @@ function caseButton(c) {
   const names = { reviewed: "Reviewed", urgent: "Urgent", human: "Human only", draft: "Draft ready" };
   const icons = { reviewed: "check", urgent: "flag", human: "human", draft: "draft" };
   row.dataset.badge = badge;
+  row.querySelector(".case-flag").toggleAttribute("hidden", reviewed || c.priority !== "high");
   row.setAttribute("aria-current", String(selected === c));
   row.querySelector(".case-title").textContent = byId.get(c.message_ids[0]).subject;
   row.querySelector("time").textContent = clock(latest.received);
@@ -116,6 +117,14 @@ function messageItem(m, first, latest) {
 
 function evidence(m) {
   const source = m.source_row;
+  const graphics = new Map([
+    ["Split AC", "ac"], ["Microwave", "microwave"], ["Refrigerator", "refrigerator"],
+    ["Chimney", "chimney"], ["Front-load washer", "washer"], ["Top-load washer", "top-load"],
+    ["Dishwasher", "dishwasher"], ["Water purifier", "purifier"]
+  ]);
+  const art = source ? graphics.get(source.product) : "unmatched";
+  $(".blueprint").hidden = !art;
+  $("#product-art").setAttribute("href", "#" + art);
   $("#row-number").hidden = !source;
   $("#row-number").textContent = source ? "Row " + m.source_row_number : "";
   $("#missing").hidden = Boolean(source);
@@ -127,10 +136,16 @@ function evidence(m) {
       const value = document.createElement("dd");
       term.textContent = label(key);
       value.textContent = source[key] ?? "Not set";
+      if (key === "status" && source.status) {
+        value.textContent = label(source.status);
+        value.dataset.status = source.status;
+      }
       fields.append(term, value);
     }
   }
   $("#age").textContent = age(m.export_age_minutes);
+  $("#jump-to-source").hidden = !source;
+  $("#jump-to-source span").textContent = "Row " + m.source_row_number + " · " + age(m.export_age_minutes);
   const at = data.exported_at;
   $("#as-of").textContent = "As of " + date(at) + ", " + clock(at) + " " + zone(at);
 }
@@ -191,6 +206,7 @@ function refresh(fallbackIndex = 0) {
   $("#meter").max = data.cases.length || 1;
   $("#meter").value = reviewed;
   $("#completion").textContent = reviewed + " of " + data.cases.length + " reviewed";
+  $("#percent").textContent = Math.round(100 * reviewed / (data.cases.length || 1)) + "%";
   const query = $("#search").value.toLowerCase().trim();
   const reviewer = $("#team-filter").value;
   const status = $("#state-filter").value;
@@ -229,6 +245,10 @@ function notify(message) {
 }
 
 $("#search").addEventListener("input", () => refresh());
+$("#jump-to-source").addEventListener("click", () => {
+  $(".evidence").focus({ preventScroll: true });
+  $(".evidence").scrollIntoView({ block: "nearest" });
+});
 for (const selector of ["#team-filter", "#state-filter"]) {
   $(selector).addEventListener("change", () => refresh());
 }
@@ -269,7 +289,7 @@ $("#copy-draft").addEventListener("click", async () => {
   }
 });
 document.addEventListener("keydown", e => {
-  if (e.key === "/" && !e.ctrlKey && !e.altKey && !e.metaKey && e.target !== $("#search")) {
+  if (e.key === "/" && !e.ctrlKey && !e.altKey && !e.metaKey && e.target !== $("#search") && !$("#tools-dialog").open) {
     e.preventDefault();
     document.body.classList.remove("view-case");
     $("#search").focus();

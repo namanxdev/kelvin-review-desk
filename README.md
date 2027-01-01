@@ -6,6 +6,21 @@ Open [the sample desk](output/index.html) directly in a browser, or inspect
 [the matching JSON](output/review.json). Both files cover all 24 messages.
 The desk has no email integration or send action.
 
+## Try it in a minute
+
+- Choose **Try an email** and click **Review message**. Change the subject
+  or body, or select the **Safety** preset. Compare the result with a
+  routine request for the same ticket. Changing the receipt time to after
+  a scheduled visit also stops the draft.
+- Choose **Run & test → Checks → Run checks** to exercise the loaded data
+  and the browser rules. **Run locally** includes copyable shell commands.
+
+The Python command below builds the full inbox and groups cases. The HTML
+contains a smaller JavaScript trial for one message at a time. Python
+embeds the patterns, handoff reasons and available replies by visit window.
+The trial only knows tickets represented in this desk and keeps existing
+human handoffs blocked. It never uploads trial text or saves it to the queue.
+
 ## Run locally
 
 From this directory, run one command with Python 3.11+ and uv installed.
@@ -91,9 +106,12 @@ specific export row, timestamps, follow-ups, Hinglish and safe HTML embedding.
 
 ### Pilot limits found during review
 
-Additional probes exposed two gaps outside the sample. A familiar subject
-like “Status” with a valid ticket can trigger a draft even if the body
-contains unfamiliar safety or cancellation wording. Numbers separated by
-slashes, commas or underscores can survive masking. Before using real mail,
-I would require the entire request to be understood, expand redaction tests
-and verify both changes against a fresh set of examples.
+During testing a routine “Status” subject hid a Hinglish shock report.
+Numbers with unusual separators also escaped masking. The regression tests
+now cover both, including slashes, commas and underscores. Unfamiliar words
+in a status request block the draft. This conservative vocabulary may also
+route ordinary requests to a person. It cannot guarantee that every hazard
+or identifier will be recognized. Keep a human in charge of each reply.
+
+The page embeds the Latin variable font DM Sans from Fontsource under the
+[SIL Open Font License](review_desk/fonts/OFL.txt). No font request is made.

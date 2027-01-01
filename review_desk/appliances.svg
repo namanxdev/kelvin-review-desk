@@ -1,0 +1,58 @@
+    <!-- Decorative product categories, never a claim about a specific model. -->
+    <linearGradient id="enamel" x2=".15" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#dce7ff"/>
+    </linearGradient>
+    <g id="ac">
+      <path fill="#c5d6ff" d="m24 29 13-7 138-9 4 4v40l-9 8-143-1z"/>
+      <path fill="url(#enamel)" d="m23 32 142-10q5 0 5 5v34q0 5-5 5L27 62q-5 0-5-6V36z"/>
+      <path fill="white" d="m23 32 12-8q2-2 6-2l132-9q4 0 5 3l-10 8q-2-2-5-2z"/>
+      <path fill="#6789e1" d="m30 54 132 1v8L31 60z"/>
+      <path stroke="#eff5ff" d="m31 57 130 2"/>
+      <path stroke-width="1" d="m23 50 146 1m-75-16h7m42 9h8m4 0h2"/>
+      <path stroke="#7396f5" stroke-width="1.8" d="M60 64q1 12-16 11m37-10q2 21-24 21m47-19q0 16-10 22m33-21q1 12 10 15m8-15q1 8 13 8"/>
+    </g>
+    <g id="refrigerator">
+      <path fill="#c4d6ff" d="m78 12 42-7 12 5v75l-13 9-41-4z"/>
+      <path fill="url(#enamel)" d="m74 12 45-5v87l-45-4z"/>
+      <path d="m74 43 45-1 13-4m-50-9v9m0 11v18m-4 23v3m35 1v2"/>
+    </g>
+    <g id="washer-body">
+      <path fill="#bed1ff" d="m70 21 18-10 46 4v66l-16 11-48-5z"/>
+      <path fill="url(#enamel)" d="m70 21 49 3v68l-49-5z"/>
+      <path fill="white" d="m70 21 18-10 46 4-15 9z"/>
+      <path d="m70 36 49 3 15-9m-59-3 12 1v4l-12-1zm30 5 8 1"/>
+      <circle cx="96" cy="31" r="3"/>
+    </g>
+    <g id="washer">
+      <use href="#washer-body"/>
+      <ellipse cx="94" cy="62" rx="19" ry="20" fill="#fff"/>
+      <ellipse cx="94" cy="62" rx="15" ry="16" fill="#abc4fc"/>
+      <path d="M81 62q8-3 14 3t12-2m-22-5 7-8m-5 12 8-9"/>
+    </g>
+    <g id="top-load">
+      <use href="#washer-body"/><path d="m82 20 10-6 31 2-9 6z"/>
+    </g>
+    <g id="dishwasher">
+      <use href="#washer-body"/><path d="m81 44 26 2m-37 34 49 5"/>
+    </g>
+    <g id="microwave">
+      <path fill="#c3d7ff" d="m40 34 23-15 98 6v44l-23 14-98-6z"/>
+      <path fill="url(#enamel)" d="m40 34 98 5v44l-98-6z"/>
+      <path fill="#abc3f2" d="m46 39 65 4v33l-65-4z"/>
+      <path d="m138 39 23-14m-45 13v43m-41-35L59 64m22-16L69 62m56-15 7 1"/>
+      <circle cx="127" cy="58" r="4"/><circle cx="127" cy="71" r="4"/>
+    </g>
+    <g id="chimney">
+      <path fill="url(#enamel)" d="M83 10h34v34l44 28v8H39v-8l44-28z"/>
+      <path d="M39 72h122M83 44h34M71 85h58m-34-9h10"/>
+    </g>
+    <g id="purifier">
+      <rect x="67" y="11" width="66" height="78" rx="9" fill="url(#enamel)"/>
+      <path d="M68 48h64m-45 0v32h26V48m-13 0v9m-6-3h12m-6 8q9 11 0 11t0-11z"/>
+    </g>
+    <g id="unmatched">
+      <rect x="65" y="14" width="57" height="69" fill="url(#enamel)" rx="6" transform="rotate(-8 95 49)"/>
+      <path d="m75 31 31-4m-29 15 28-4m-26 15 14-2"/>
+      <circle cx="120" cy="63" r="19" fill="#f1f6ff"/>
+      <path stroke-width="4" d="m134 77 14 14"/><path d="m114 57 12 12m0-12-12 12"/>
+    </g>

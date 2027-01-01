@@ -24,8 +24,8 @@ the fictional sample. Keep real mail inside Kelvin.
 
 For the first week, I’d ask each reviewer to record which drafts they used,
 changed or rejected, how long review took, and any risk the desk missed.
-We already found that a routine subject line can hide a safety concern in
-the body. I’d tighten that check and test it with your team’s own wording
+In a test, a routine subject line hid an electric shock report in Hinglish.
+The desk now flags that example. I’d test it with your team’s own wording
 before expanding the pilot.
 
 At 1,800 emails a week, saving even 30 seconds per email would return 15 team

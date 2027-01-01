@@ -4,11 +4,22 @@
   <meta charset="utf-8">
   <!--CSP-->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%233b51db' width='32' height='32' rx='8'/%3E%3Cpath d='M7 6h5v20H7zm6 10L21 6h6l-8 10 8 10h-6z' fill='white'/%3E%3C/svg%3E">
   <title>Kelvin · Review desk</title>
   <style>/*DESK_CSS*/</style>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!--APPLIANCES-->
+    <symbol id="lab" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v6L4 18a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-9V3M7 14c3-3 7 3 10 0"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="chats" viewBox="0 0 24 24"><path d="M17 12a3 3 0 0 1-3 3H8l-5 3V6a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3z"/><path d="M20 8a2 2 0 0 1 1 2v11l-4-3h-6"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="inbox" viewBox="0 0 24 24"><path d="M3 12l3-8h12l3 8v7H3zM3 12h5l2 3h4l2-3h5"/></symbol>
+    <symbol id="funnel" viewBox="0 0 24 24"><path d="M3 5h18M6 12h12M9 19h6"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 6v5c0 5.5 4.5 9 8.5 11 4-2 8.5-5.5 8.5-11V6zM8.5 12l2.5 2.5 5-5"/></symbol>
     <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v1"/></symbol>
     <symbol id="team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6.5 6.5 0 0 1 13 0v1m1-15a3.5 3.5 0 0 1 0 6.5M22 20v-1a6 6 0 0 0-4-5.5"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
@@ -28,18 +39,16 @@
   </svg>
 
   <header class="masthead">
-    <svg class="mark" viewBox="0 0 34 34" aria-hidden="true">
-      <path d="M2 2h8v30H2zM13 15 24 2h10L21 17l13 15H24L13 19z"/>
+    <svg class="mark" viewBox="0 0 36 36" aria-hidden="true">
+      <path d="M2 2h9v32H2zM13 16 24 2h11L22 18l13 16H24L13 20z"/>
+      <path fill="#182f9f" d="M13 16l9 2 6 7z"/>
     </svg>
     <strong>Kelvin</strong>
     <span class="desk-name">Review desk</span>
-    <div class="local" title="This desk has no send action. Review progress is local to this browser.">
-      <svg aria-hidden="true"><use href="#lock"/></svg><span id="storage-note">Local only</span>
-    </div>
-    <div class="progress">
-      <progress id="meter" aria-label="Reviewed cases"></progress>
-      <span id="completion"></span>
-    </div>
+    <nav aria-label="Desk tools">
+      <button id="try" class="trial-trigger"><svg aria-hidden="true"><use href="#lab"/></svg>Try an email</button>
+      <button id="run" class="run-trigger"><svg aria-hidden="true"><use href="#code"/></svg>Run &amp; test</button>
+    </nav>
     <label class="picker team-picker">
       <svg aria-hidden="true"><use href="#team"/></svg>
       <select id="team-filter" aria-label="Filter by reviewer">
@@ -57,6 +66,7 @@
         <div class="list-title">
           <h1>Inbox</h1><span id="inbox-size"></span>
           <label class="picker state-picker">
+            <svg aria-hidden="true"><use href="#funnel"/></svg>
             <select id="state-filter" aria-label="Filter by review state">
               <option value="all">All cases</option>
               <option value="open">Open</option>
@@ -82,6 +92,10 @@
         <p>No matching cases</p>
         <button class="secondary" id="clear">Clear filters</button>
       </div>
+      <footer class="progress">
+        <div><span id="completion"></span><span id="percent"></span></div>
+        <progress id="meter" aria-label="Reviewed cases"></progress>
+      </footer>
     </aside>
 
     <main>
@@ -114,29 +128,35 @@
           </div>
         </div>
 
+        <div class="review-area">
+        <div class="correspondence">
         <section class="conversation">
           <div class="section-head">
-            <h3><svg aria-hidden="true"><use href="#mail"/></svg>Conversation</h3>
+            <h3><svg aria-hidden="true"><use href="#chats"/></svg>Conversation</h3>
             <span id="count"></span><span id="day"></span>
           </div>
           <ol id="thread"></ol>
         </section>
-        <div class="review-area">
           <section id="response">
             <div class="section-head">
               <h3><svg aria-hidden="true"><use href="#draft"/></svg><span></span></h3>
-              <span id="language"></span>
+              <span class="lang"><svg aria-hidden="true"><use href="#globe"/></svg><span id="language"></span></span>
               <button class="secondary" id="copy-draft"><svg aria-hidden="true"><use href="#copy"/></svg>Copy draft</button>
             </div>
             <p id="draft-text"></p>
             <div id="reason"><svg aria-hidden="true"><use href="#info"/></svg><span></span></div>
+            <button id="jump-to-source"><svg aria-hidden="true"><use href="#source"/></svg><span></span><svg aria-hidden="true"><use href="#down"/></svg></button>
           </section>
-
-          <section class="evidence">
+          <div class="local" title="Review progress is stored in this browser.">
+            <svg aria-hidden="true"><use href="#shield"/></svg><span id="storage-note">Local only</span><span>Nothing is sent to customers</span>
+          </div>
+        </div>
+          <section class="evidence" tabindex="-1" aria-label="Ticket source">
             <div class="section-head">
               <h3><svg aria-hidden="true"><use href="#source"/></svg>Ticket source</h3>
               <span id="row-number"></span>
             </div>
+            <div class="blueprint" aria-hidden="true"><svg viewBox="0 0 200 100"><use id="product-art"/></svg></div>
             <dl id="fields"></dl>
             <p id="missing" hidden>No exact ticket match in the export.</p>
             <div class="snapshot">
@@ -150,9 +170,55 @@
   </div>
   <div role="status" id="notice"></div>
 
+  <dialog id="tools-dialog" aria-labelledby="tools-title">
+    <div class="dialog-head">
+      <h2 id="tools-title">Review tools</h2>
+      <button id="close-tools" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="tool-tabs">
+      <button data-page="try-panel">Try an email</button>
+      <button data-page="check-panel">Checks</button>
+      <button data-page="run-panel">Run locally</button>
+    </div>
+    <section id="try-panel" class="tool-page">
+      <p>Choose an example or write a fictional email. The desk checks it against the ticket records here. Your text stays in this tab and won’t change the inbox.</p>
+      <div id="examples" aria-label="Example emails"></div>
+      <div class="entry-fields">
+        <label>Subject<input type="text" id="trial-subject" autocomplete="off" maxlength="180"></label>
+        <label>Received <span id="trial-zone"></span><input id="trial-time" type="datetime-local" required></label>
+      </div>
+      <label>Message<textarea id="trial-body" maxlength="3000" rows="3" spellcheck="false" autocomplete="off"></textarea></label>
+      <button id="analyze" class="primary">Review message <svg aria-hidden="true"><use href="#right"/></svg></button>
+      <div id="trial-result" role="status" hidden></div>
+    </section>
+    <section id="check-panel" class="tool-page" hidden>
+      <p>Run quick checks in this browser against the loaded cases and routing rules. The full Python test suite is available under Run locally.</p>
+      <button id="run-checks" class="primary"><svg aria-hidden="true"><use href="#check"/></svg>Run checks</button>
+      <strong id="check-count" role="status"></strong>
+      <ul id="check-results"></ul>
+    </section>
+    <section id="run-panel" class="tool-page" hidden>
+      <p>Python reads the inbox, masks sensitive numbers, matches tickets and groups follow-ups. It writes this review desk and a JSON report. No API key or mail account is needed.</p>
+      <h3>1. Get the code</h3>
+      <p>Use a terminal with Git, Python 3.11+ and uv installed.</p>
+      <pre><code>git clone https://github.com/namanxdev/kelvin-review-desk.git
+cd kelvin-review-desk</code></pre>
+      <h3>2. Build the desk</h3>
+      <pre><code>uv run python -m review_desk</code></pre>
+      <p>Open <b>output/index.html</b> and <b>output/review.json</b>. The command uses the masked example if client-inbox.json is absent.</p>
+      <h3>3. Run the Python tests</h3>
+      <pre><code>uv run python -m unittest discover -v</code></pre>
+      <details><summary>Try another inbox file</summary>
+        <p>Use the same JSON structure as examples/masked-inbox.json. Keep other inputs and generated files inside the ignored local folder.</p>
+        <pre><code>uv run python -m review_desk --input local/inbox.json --output local/desk</code></pre>
+      </details>
+    </section>
+    <div role="status" id="tool-notice"></div>
+  </dialog>
+
   <template id="case-template">
     <button class="case">
-      <span class="case-line"><span class="case-title"></span><time></time></span>
+      <span class="case-line"><span class="case-title"></span><svg class="case-flag" aria-label="High priority"><use href="#flag"/></svg><time></time></span>
       <span class="preview"></span>
       <span class="case-line">
         <span class="badge"><svg aria-hidden="true"><use/></svg><span></span></span>
@@ -164,10 +230,11 @@
   </template>
   <template id="message-template">
     <li>
-      <div class="stamp"><time></time><span></span></div>
+      <div class="stamp"><time></time><span></span><b>Latest</b></div>
       <div class="message"><strong></strong><p></p></div>
     </li>
   </template>
+  <script type="application/json" id="routing-rules">__RULES__</script>
   <script type="application/json" id="review-data">__REVIEW_DATA__</script>
   <script>/*DESK_JS*/</script>
 </body>
