@@ -7,7 +7,9 @@ from pathlib import Path
 
 # Accept contiguous digits and common grouping, including non-breaking spaces.
 # Mask ambiguous long runs too. Do not validate checksums or carrier prefixes.
-_NUMBER = re.compile(r"\+?\d(?:[\s.()‐‑–—\u200b-]*\d){9,}")
+_NEXT_DIGIT = r"[\s.()‐‑–—\u200b/,_-]*\d"
+# A spaced slash between two complete numbers separates distinct fields.
+NUMBER = re.compile(rf"\+?\d(?:{_NEXT_DIGIT}){{9,}}?(?=\s+/\s+|(?!{_NEXT_DIGIT}))")
 
 
 def _replacement(match: re.Match[str]) -> str:
@@ -19,7 +21,7 @@ def _replacement(match: re.Match[str]) -> str:
 
 
 def mask(text: str) -> str:
-    return _NUMBER.sub(_replacement, text)
+    return NUMBER.sub(_replacement, text)
 
 
 def _redact(value):

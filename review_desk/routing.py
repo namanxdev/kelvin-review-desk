@@ -43,12 +43,13 @@ HANDOFFS = (
         "safety", "urgent",
         r"safe(?:ty)?|unsafe|danger\w*|fire|sparks?|sparking|smok\w*|burn\w*|shock\w*|"
         r"electrocut\w*|overheat\w*|short[ -]?circuit\w*|gas[ -]leak\w*|leaking gas|"
-        r"smell of gas|injur\w*|explo(?:d|s)\w*|hazard\w*|aag",
+        r"smell of gas|injur\w*|explo(?:d|s)\w*|hazard\w*|aag|sparkn?g|smoek|"
+        r"dhua+n?|current lag\w*|kar[ae]nt|jhatk\w*|chingaari|jalne ki",
         "Possible safety hazard. Escalate immediately to the safety team.",
     ),
     (
         "legal_threat", "high",
-        r"consumer (?:forum|court|commission|helpline|protection)|legal|court|lawyer|advocate|"
+        r"(?:consumer|upbhokta) (?:forum|court|commission|helpline|protection)|legal|court|lawyer|advocate|"
         r"sue|suing|lawsuit|litigation|police|file a case|take action against",
         "Possible legal escalation. Refer to a lead before responding.",
     ),
@@ -56,12 +57,12 @@ HANDOFFS = (
         "misconduct", "high",
         r"misconduct|misbehav\w*|behaviou?r|harass\w*|rude|abus\w*|bribe\w*|cash|"
         r"extra (?:charge\w*|money|payment)|unprofessional|threaten\w*|theft|fraud\w*|"
-        r"assault\w*|intimidat\w*|disrespectful|insult\w*|badmash|badtameezi",
+        r"assault\w*|intimidat\w*|disrespectful|insult\w*|badmash|badtameezi|ga+li|rupaye maang\w*",
         "Possible staff misconduct. Refer the complaint to a supervisor.",
     ),
     (
         "cancellation", "high",
-        r"cancel\w*|call off|stop (?:my |the )?(?:service|visit)|radd|mat (?:aana|bhejo)",
+        r"cancel\w*|call off|stop (?:my |the )?(?:service|visit)|radd|mat (?:aana|bhejo|bhejna)",
         "Cancellation request. Verify and handle it in the service system.",
     ),
     (
@@ -70,7 +71,7 @@ HANDOFFS = (
         "Documents or warranty claim. Check privately before acknowledging receipt.",
     ),
     (
-        "refund", "normal", r"refund\w*|money back|reimburse\w*",
+        "refund", "normal", r"refund\w*|money back|reimburse\w*|pais[ae] wapas",
         "Refund request. Check the order and payment records separately.",
     ),
     (
@@ -86,24 +87,47 @@ HANDOFFS = (
         "New booking. Check installation or service options with the team.",
     ),
     (
-        "reschedule", "normal", r"reschedul\w*|postpone\w*|change (?:my |the )?(?:date|slot|time)",
+        "reschedule", "normal", r"reschedul\w*|postpone\w*|not home|instead|change (?:my |the )?(?:date|slot|time)",
         "Schedule change. Check available slots and confirm the request manually.",
     ),
 )
 
 HINGLISH = re.compile(
-    r"\b(?:kab|aaye?ga|aayenge|hoga|hogi|hai|hain|mera|meri|mere|kya|batao|bataye|"
+    r"\b(?:ka?b|aa?ye?ga|aayenge|hoga|hogi|hai|hain|mera|meri|mere|kya|batao|bataye|"
     r"bataiye|bhaiya|nahi|kal|karna|karo|kahan|mujhe|abhi)\b"
 )
 STATUS = re.compile(
     r"\b(?:status|any update|eta|(?:visit|service) date|where is (?:my |the )?technician|"
     r"when .{0,60}?(?:visit|service|technician|arriv\w*|scheduled|come)|"
     r"confirm (?:the )?(?:date|slot)|is it (?:confirmed for )?tomorrow|"
-    r"kab (?:aaye?ga|aayenge|hoga|hogi))\b"
+    r"ka?b (?:aa?ye?ga|aayenge|hoga|hogi))\b"
 )
 
+# A subject like "Status" is weak evidence. Keep this small and default to a
+# person if any words fall outside routine service enquiries and follow-ups.
+ROUTINE_WORDS = """
+a about ac again and any appointment are arrive arrival at be between booked call called
+can check come confirm confirmed could customer date day disappointed do earlier email
+eta following for from give happen has he hello hi i is it kindly latest leave let live
+mail me my need no nobody not now of off on or please plz provide repair request schedule
+scheduled service share slot status still take technician tell thanks that the third ticket
+this time to today tomorrow took up update very visit wait waiting was when where will
+window work would you your know expected send support team dear here what help
+fridge refrigerator microwave washer dishwasher washing machine chimney purifier water
+abhi aaega aayega aayenge ayega ayga aayga batao bataye bataiye bhaiya hai hain hoga
+hogi ka kab kal kar karna karo kb ki ko kya mera mere meri mujhe nahi rahe se kahan
+""".split()
+UNKNOWN = "Unclear intent. Read the message and decide how to respond."
+UNFAMILIAR = "This request includes unfamiliar wording. Check the whole message before replying."
 
-def _status_reply(
+
+def _routine(text: str) -> bool:
+    without_ref = REFERENCE.sub(" ", text)
+    without_ref = re.sub(r"\bre:", " ", without_ref)
+    return all(word in ROUTINE_WORDS for word in re.findall(r"[^\W\d_]+", without_ref))
+
+
+def status_reply(
     row: dict, received: datetime, exported: datetime, hinglish: bool
 ) -> tuple[str, str, str | None]:
     """Return review priority, reason and an optional export-grounded draft."""
@@ -180,7 +204,7 @@ def analyze(message: dict, tickets: list[dict], exported_at: str) -> dict:
         "language": "hi-Latn" if hinglish else "en",
         "intent": "unknown",
         "priority": "normal",
-        "reason": "Unclear intent. Read the message and decide how to respond.",
+        "reason": UNKNOWN,
         "draft": None,
     }
     for intent, priority, pattern, reason in HANDOFFS:
@@ -193,8 +217,10 @@ def analyze(message: dict, tickets: list[dict], exported_at: str) -> dict:
     if row is None:
         result["reason"] = issue
         return result
+    if not _routine(text):
+        return {**result, "intent": "unknown", "reason": UNFAMILIAR}
 
-    result["priority"], result["reason"], result["draft"] = _status_reply(
+    result["priority"], result["reason"], result["draft"] = status_reply(
         row, datetime.fromisoformat(message["received"]), datetime.fromisoformat(exported_at), hinglish
     )
     return result

@@ -36,12 +36,47 @@ class DeskBoundaries(unittest.TestCase):
         self.assertIsNone(result["draft"])
 
     def test_common_sensitive_formats_and_idempotence(self):
-        for sep in ["", " ", "-", "\u00a0", "."]:
+        for sep in ["", " ", "-", "\u00a0", ".", "/", ",", "_", " / "]:
             aadhaar = sep.join(["0012", "3456", "7890"])
             local = sep.join(["91234", "56789"])
             value = mask(f"{aadhaar} / {local} / +91{sep}{local}")
             self.assertEqual(value, "[AADHAAR] / [PHONE] / [PHONE]")
             self.assertEqual(value, mask(value))
+
+    def test_masking_includes_integer_values_and_field_names(self):
+        identity = "1234" * 3
+        mobile = "90876" * 2
+        with TemporaryDirectory() as work:
+            path = Path(work) / "input.json"
+            path.write_text(json.dumps({identity: [int(mobile)], mobile: int(identity)}))
+            masked = read_inbox(path)
+        self.assertEqual(masked, {"[AADHAAR]": ["[PHONE]"], "[PHONE]": "[AADHAAR]"})
+
+    def test_status_subject_cannot_override_unfamiliar_or_risky_content(self):
+        for body, intent in [
+            ("Fridge chhune par current lagta hai", "safety"),
+            ("Unit se dhuan nikal raha hai", "safety"),
+            ("plug is sparkng and there is smoek", "safety"),
+            ("zaroorat nahi hai, technician mat bhejna", "cancellation"),
+            ("not home that day, come on the 16th instead", "reschedule"),
+            ("Paisa wapas karo warna upbhokta forum", "legal_threat"),
+            ("technician ne gaali di aur 500 rupaye maange", "misconduct"),
+            ("Please check this unexpected issue", "unknown"),
+            ("Do you sell a spare remote?", "unknown"),
+        ]:
+            with self.subTest(body=body):
+                self.message.update(subject="Status SR-40087", body=body)
+                result = build_queue(self.input)["messages"][0]
+                self.assertIsNone(result["draft"])
+                self.assertEqual(result["intent"], intent)
+                if intent == "safety":
+                    self.assertEqual(result["priority"], "urgent")
+
+    def test_short_hinglish_query_is_actionable(self):
+        self.message.update(subject="Technician kb ayega", body="sr40087")
+        result = build_queue(self.input)["messages"][0]
+        self.assertEqual(result["language"], "hi-Latn")
+        self.assertIn("Namaste", result["draft"])
 
     def test_ambiguous_or_invalid_export_never_leads_to_a_draft(self):
         row = self.export["tickets"][0]
