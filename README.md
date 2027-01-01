@@ -1,5 +1,7 @@
 # Kelvin review desk
 
+[Try the live desk](https://kelvin-review-desk.vercel.app/) · [Read the note to Kelvin](CLIENT_NOTE.md) · [View live JSON](https://kelvin-review-desk.vercel.app/review.json)
+
 Open [the sample desk](output/index.html) directly in a browser, or inspect
 [the matching JSON](output/review.json). Both files cover all 24 messages.
 The desk has no email integration or send action.
@@ -22,8 +24,9 @@ The command reads `client-inbox.json` and replaces `output/index.html` and
 the command announces that it is using [the masked fixture](examples/masked-inbox.json).
 An explicitly supplied input must exist.
 
-The checked-in output is for the fictional sample. For another inbox, use
-the ignored `local/` directory for both the source and generated files.
+The checked-in output and public demo are for the fictional sample. For
+another test inbox, use the ignored `local/` directory for both the source
+and generated files. Do not publish real customer data.
 
 ```sh
 uv run python -m review_desk --input local/inbox.json --output local/desk
@@ -85,3 +88,12 @@ uv run python -m unittest discover -v
 The tests exercise the CLI and both artifacts, including masking without
 checksums, required exclusions, malformed references, dates tied to a
 specific export row, timestamps, follow-ups, Hinglish and safe HTML embedding.
+
+### Pilot limits found during review
+
+Additional probes exposed two gaps outside the sample. A familiar subject
+like “Status” with a valid ticket can trigger a draft even if the body
+contains unfamiliar safety or cancellation wording. Numbers separated by
+slashes, commas or underscores can survive masking. Before using real mail,
+I would require the entire request to be understood, expand redaction tests
+and verify both changes against a fresh set of examples.
